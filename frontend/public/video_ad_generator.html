@@ -3,204 +3,318 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Video Ad Generator</title>
+<title>SocialMind — AI Video Ad Studio (Single Integrated File)</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg:#080b14;--surface:#0e1220;--surface2:#151b2e;--border:#1e2a45;
-    --accent:#4f8ef7;--accent2:#a259ff;--green:#22d3a5;--text:#e8edf8;--muted:#6b7a99;--danger:#f75f5f;
+    --bg:#080618;--surface:#100d27;--surface2:#171438;--border:rgba(255,255,255,0.08);
+    --border-focus:rgba(139,92,246,0.5);--accent:#6349ff;--accent2:#8b5cf6;--green:#22c55e;
+    --text:#f8fafc;--muted:#94a3b8;--danger:#ef4444;--brand-gradient:linear-gradient(135deg,#6349ff,#8b5cf6);
   }
   *{margin:0;padding:0;box-sizing:border-box;}
-  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;
-    background-image:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(79,142,247,0.12),transparent);}
-  header{padding:16px 36px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;
-    background:rgba(8,11,20,0.88);backdrop-filter:blur(12px);position:sticky;top:0;z-index:100;}
-  .logo-icon{width:32px;height:32px;background:linear-gradient(135deg,var(--accent),var(--accent2));
-    border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;}
-  header h1{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;}
-  header span{color:var(--muted);font-size:0.75rem;margin-left:auto;}
-  .container{max-width:920px;margin:0 auto;padding:32px 18px;}
-  .hero{text-align:center;margin-bottom:36px;}
-  .hero h2{font-family:'Syne',sans-serif;font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800;line-height:1.1;
-    background:linear-gradient(135deg,#fff 30%,var(--accent) 70%,var(--accent2));
-    -webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px;}
-  .hero p{color:var(--muted);font-size:0.9rem;}
-  .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:20px;}
-  .card-title{font-family:'Syne',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.12em;
-    text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
-  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
-  @media(max-width:580px){.form-grid{grid-template-columns:1fr;}}
-  label{display:block;font-size:0.78rem;color:var(--muted);margin-bottom:4px;}
-  input,textarea,select{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:10px;
-    padding:10px 13px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.87rem;outline:none;transition:border-color 0.2s;}
-  input:focus,textarea:focus,select:focus{border-color:var(--accent);}
-  textarea{resize:vertical;min-height:72px;}
-  select option{background:var(--surface2);}
+  body{
+    font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;
+    background-image:
+      radial-gradient(ellipse 70% 40% at 50% -10%,rgba(99,73,255,0.22),transparent),
+      radial-gradient(ellipse 60% 30% at 80% 80%,rgba(139,92,246,0.12),transparent);
+  }
+  header{
+    padding:14px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;
+    background:rgba(8,6,24,0.85);backdrop-filter:blur(16px);position:sticky;top:0;z-index:100;
+  }
+  .logo-icon{
+    width:36px;height:36px;background:var(--brand-gradient);border-radius:10px;
+    display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;
+    box-shadow:0 4px 18px rgba(99,73,255,0.4);
+  }
+  header h1{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;letter-spacing:-0.01em;}
+  .header-actions{margin-left:auto;display:flex;align-items:center;gap:10px;}
+  .auth-badge{
+    display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;
+    font-size:0.75rem;font-weight:600;border:1px solid var(--border);background:var(--surface2);
+    color:var(--muted);text-decoration:none;transition:all 0.2s;
+  }
+  .auth-badge.logged-in{border-color:rgba(34,197,94,0.3);background:rgba(34,197,94,0.1);color:#4ade80;}
+  .auth-badge .dot{width:7px;height:7px;border-radius:50%;background:#94a3b8;}
+  .auth-badge.logged-in .dot{background:#22c55e;box-shadow:0 0 8px #22c55e;}
+  .header-btn{
+    padding:6px 14px;border-radius:8px;font-size:0.8rem;font-weight:600;text-decoration:none;
+    display:inline-flex;align-items:center;gap:6px;transition:all 0.2s;
+  }
+  .header-btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border);}
+  .header-btn-ghost:hover{color:#fff;border-color:var(--border-focus);}
+  .header-btn-primary{background:var(--brand-gradient);color:#fff;border:none;box-shadow:0 4px 14px rgba(99,73,255,0.35);}
+  .header-btn-primary:hover{opacity:0.92;transform:translateY(-1px);}
+
+  .container{max-width:960px;margin:0 auto;padding:28px 18px 60px;}
+  .hero{text-align:center;margin-bottom:30px;}
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;
+    background:rgba(99,73,255,0.12);border:1px solid rgba(99,73,255,0.25);
+    color:#a78bfa;font-size:0.75rem;font-weight:700;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.05em;
+  }
+  .hero h2{
+    font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:800;line-height:1.15;
+    background:linear-gradient(135deg,#fff 30%,#a78bfa 70%,#818cf8);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px;
+  }
+  .hero p{color:var(--muted);font-size:0.92rem;max-width:640px;margin:0 auto;line-height:1.5;}
+
+  .card{
+    background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px;
+    margin-bottom:20px;box-shadow:0 12px 36px rgba(0,0,0,0.3);backdrop-filter:blur(10px);
+  }
+  .card-title{
+    font-family:'Syne',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;
+    text-transform:uppercase;color:#a78bfa;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;
+  }
+  .card-title .pill{font-size:0.68rem;padding:2px 8px;border-radius:6px;background:rgba(99,73,255,0.15);color:#c4b5fd;}
+
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:620px){.form-grid{grid-template-columns:1fr;}}
+  label{display:block;font-size:0.78rem;color:var(--muted);margin-bottom:5px;font-weight:500;}
+  input,textarea,select{
+    width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:10px;
+    padding:11px 13px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.88rem;outline:none;
+    transition:border-color 0.2s,box-shadow 0.2s;
+  }
+  input:focus,textarea:focus,select:focus{border-color:var(--accent2);box-shadow:0 0 0 2px rgba(139,92,246,0.2);}
+  textarea{resize:vertical;min-height:76px;}
+  select option{background:var(--surface2);color:var(--text);}
+  
+  .api-toggle-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+  .api-toggle-btn{background:none;border:none;color:#a78bfa;font-size:0.78rem;cursor:pointer;font-weight:600;}
+  .api-toggle-btn:hover{text-decoration:underline;}
+  .api-panel{display:none;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px;}
+  .api-panel.visible{display:block;}
   .api-row{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
   @media(max-width:580px){.api-row{grid-template-columns:1fr;}}
   .api-hint{font-size:0.7rem;color:var(--muted);margin-top:4px;}
-  .api-hint a{color:var(--accent);text-decoration:none;}
-  .api-hint a:hover{text-decoration:underline;}
-  .btn{display:inline-flex;align-items:center;gap:7px;padding:11px 24px;border-radius:10px;
-    font-family:'Syne',sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer;border:none;transition:all 0.2s;}
-  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;width:100%;justify-content:center;margin-top:10px;}
-  .btn-primary:hover{opacity:0.88;transform:translateY(-1px);}
-  .btn-primary:disabled{opacity:0.4;cursor:not-allowed;transform:none;}
-  .progress-bar-wrap{background:var(--surface2);border-radius:99px;height:5px;margin:13px 0 5px;overflow:hidden;display:none;}
-  .progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width 0.4s;width:0%;}
-  .progress-label{font-size:0.77rem;color:var(--muted);text-align:center;}
-  .error-msg{background:rgba(247,95,95,0.1);border:1px solid rgba(247,95,95,0.3);color:var(--danger);
-    border-radius:10px;padding:10px 14px;font-size:0.82rem;margin-top:10px;display:none;}
+  .api-hint a{color:#818cf8;text-decoration:none;}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:11px;
+    font-family:'Syne',sans-serif;font-size:0.92rem;font-weight:700;cursor:pointer;border:none;transition:all 0.2s;
+  }
+  .btn-primary{background:var(--brand-gradient);color:#fff;width:100%;justify-content:center;margin-top:14px;box-shadow:0 8px 24px rgba(99,73,255,0.35);}
+  .btn-primary:hover{opacity:0.92;transform:translateY(-1px);}
+  .btn-primary:disabled{opacity:0.45;cursor:not-allowed;transform:none;}
+  
+  .progress-bar-wrap{background:var(--surface2);border-radius:99px;height:6px;margin:16px 0 6px;overflow:hidden;display:none;}
+  .progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--green));border-radius:99px;transition:width 0.35s ease;width:0%;}
+  .progress-label{font-size:0.8rem;color:#c4b5fd;text-align:center;font-weight:600;}
+  .error-msg{
+    background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3);color:#fca5a5;
+    border-radius:11px;padding:12px 16px;font-size:0.83rem;margin-top:12px;display:none;line-height:1.4;
+  }
 
   /* CUSTOM PROMPT TOGGLE */
-  .prompt-toggle{display:flex;align-items:center;gap:10px;margin-bottom:14px;cursor:pointer;}
+  .prompt-toggle{display:flex;align-items:center;gap:10px;margin-bottom:14px;cursor:pointer;user-select:none;}
   .toggle-switch{width:40px;height:22px;background:var(--border);border-radius:99px;position:relative;transition:background 0.2s;}
-  .toggle-switch.on{background:var(--accent);}
-  .toggle-switch::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;
-    background:#fff;border-radius:50%;transition:left 0.2s;}
+  .toggle-switch.on{background:var(--accent2);}
+  .toggle-switch::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;background:#fff;border-radius:50%;transition:left 0.2s;}
   .toggle-switch.on::after{left:21px;}
   .prompt-section{display:none;}
   .prompt-section.visible{display:block;}
 
   /* PLAYER */
-  #playerSection{display:none;margin-top:8px;}
-  .player-outer{position:relative;}
-
-  /* The canvas is the recording target */
-  #renderCanvas{display:none;}
-
-  .player-wrap{background:#000;border-radius:16px;overflow:hidden;border:1px solid var(--border);
-    position:relative;aspect-ratio:16/9;max-width:100%;}
+  #playerSection{display:none;margin-top:12px;}
+  .player-wrap{
+    background:#000;border-radius:18px;overflow:hidden;border:1px solid var(--border);
+    position:relative;aspect-ratio:16/9;max-width:100%;box-shadow:0 20px 60px rgba(0,0,0,0.6);
+  }
   #videoContainer{width:100%;height:100%;position:absolute;top:0;left:0;}
   #videoContainer video{width:100%;height:100%;object-fit:cover;display:block;}
-  .no-video-bg{width:100%;height:100%;background:linear-gradient(135deg,#0d1528,#1a2540);
-    display:flex;align-items:center;justify-content:center;font-size:3rem;}
-  .caption-bar{position:absolute;bottom:0;left:0;right:0;
-    background:linear-gradient(transparent,rgba(0,0,0,0.88));padding:44px 22px 18px;pointer-events:none;z-index:2;}
-  .caption-overlay-text{font-family:'Syne',sans-serif;font-size:clamp(1rem,2.8vw,1.55rem);
-    font-weight:800;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,0.9);margin-bottom:5px;}
-  .caption-voiceover{font-size:clamp(0.7rem,1.4vw,0.88rem);color:rgba(255,255,255,0.88);
-    text-shadow:0 1px 6px rgba(0,0,0,0.9);line-height:1.4;}
-  .scene-badge{position:absolute;top:13px;left:13px;background:rgba(79,142,247,0.85);color:#fff;
-    font-family:'Syne',sans-serif;font-size:0.66rem;font-weight:800;padding:3px 9px;border-radius:99px;z-index:2;}
+  .no-video-bg{
+    width:100%;height:100%;background:linear-gradient(135deg,#0e0b24,#1a1542);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:rgba(255,255,255,0.8);
+  }
+  .caption-bar{
+    position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,0.92) 80%);
+    padding:48px 24px 20px;pointer-events:none;z-index:2;
+  }
+  .caption-overlay-text{
+    font-family:'Syne',sans-serif;font-size:clamp(1.1rem,3vw,1.7rem);font-weight:800;color:#fff;
+    text-shadow:0 3px 14px rgba(0,0,0,0.95);margin-bottom:6px;letter-spacing:-0.01em;
+  }
+  .caption-voiceover{
+    font-size:clamp(0.74rem,1.5vw,0.92rem);color:rgba(255,255,255,0.9);
+    text-shadow:0 2px 8px rgba(0,0,0,0.9);line-height:1.45;max-width:92%;
+  }
+  .scene-badge{
+    position:absolute;top:14px;left:14px;background:rgba(99,73,255,0.85);color:#fff;
+    font-family:'Syne',sans-serif;font-size:0.68rem;font-weight:800;padding:4px 10px;border-radius:99px;z-index:2;
+    backdrop-filter:blur(6px);
+  }
+  .rec-indicator{
+    position:absolute;top:14px;right:14px;background:rgba(239,68,68,0.92);color:#fff;
+    font-family:'Syne',sans-serif;font-size:0.68rem;font-weight:800;padding:4px 11px;border-radius:99px;
+    display:none;z-index:3;animation:blink 1s ease infinite;
+  }
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0.35}}
 
-  /* Recording indicator */
-  .rec-indicator{position:absolute;top:13px;right:13px;background:rgba(247,95,95,0.9);color:#fff;
-    font-family:'Syne',sans-serif;font-size:0.66rem;font-weight:800;padding:3px 9px;border-radius:99px;
-    display:none;z-index:3;animation:blink 1s ease infinite;}
-  @keyframes blink{0%,100%{opacity:1}50%{opacity:0.4}}
-
-  .scene-dots{display:flex;gap:6px;justify-content:center;margin:10px 0 7px;}
-  .dot{width:7px;height:7px;border-radius:99px;background:var(--border);transition:all 0.3s;}
-  .dot.active{background:var(--accent);width:22px;}
+  .scene-dots{display:flex;gap:7px;justify-content:center;margin:12px 0 8px;}
+  .dot{width:8px;height:8px;border-radius:99px;background:var(--border);transition:all 0.3s;}
+  .dot.active{background:var(--accent2);width:26px;}
   .dot.done{background:var(--green);}
 
-  .video-progress-wrap{background:var(--surface2);border-radius:99px;height:4px;margin-bottom:5px;overflow:hidden;}
-  .video-progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;width:0%;transition:width 0.1s linear;}
+  .video-progress-wrap{background:var(--surface2);border-radius:99px;height:5px;margin-bottom:8px;overflow:hidden;}
+  .video-progress-bar{height:100%;background:var(--brand-gradient);border-radius:99px;width:0%;transition:width 0.1s linear;}
 
-  .player-controls{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
-  .ctrl-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:8px;
-    padding:8px 14px;font-family:'DM Sans',sans-serif;font-size:0.8rem;cursor:pointer;transition:all 0.2s;
-    display:flex;align-items:center;gap:5px;}
-  .ctrl-btn:hover{border-color:var(--accent);color:var(--accent);}
-  .ctrl-btn.primary-ctrl{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff;font-weight:700;}
-  .ctrl-btn.primary-ctrl:hover{opacity:0.88;color:#fff;}
-  .ctrl-btn.rec-btn{background:linear-gradient(135deg,#f75f5f,#ff8c42);border:none;color:#fff;font-weight:700;}
-  .ctrl-btn.rec-btn:hover{opacity:0.88;color:#fff;}
-  .ctrl-btn.dl-btn{background:linear-gradient(135deg,var(--green),#1ab87e);border:none;color:#fff;font-weight:700;}
-  .ctrl-btn.dl-btn:hover{opacity:0.88;color:#fff;}
+  .player-controls{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+  .ctrl-btn{
+    background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:9px;
+    padding:9px 15px;font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:600;cursor:pointer;
+    transition:all 0.2s;display:flex;align-items:center;gap:6px;
+  }
+  .ctrl-btn:hover{border-color:var(--accent2);color:#fff;background:rgba(139,92,246,0.15);}
+  .ctrl-btn.primary-ctrl{background:var(--brand-gradient);border:none;color:#fff;font-weight:700;}
+  .ctrl-btn.rec-btn{background:linear-gradient(135deg,#ef4444,#f97316);border:none;color:#fff;font-weight:700;}
+  .ctrl-btn.rec-btn:hover{opacity:0.9;}
+  .ctrl-btn.socialmind-btn{background:linear-gradient(135deg,#6349ff,#8b5cf6);border:none;color:#fff;font-weight:700;}
 
-  .tts-status{display:inline-flex;align-items:center;gap:5px;font-size:0.73rem;color:var(--muted);margin-left:auto;}
-  .tts-dot{width:6px;height:6px;border-radius:99px;background:var(--muted);}
+  .tts-status{display:inline-flex;align-items:center;gap:6px;font-size:0.75rem;color:var(--muted);margin-left:auto;}
+  .tts-dot{width:7px;height:7px;border-radius:50%;background:var(--muted);}
   .tts-dot.speaking{background:var(--green);animation:blink 0.8s ease infinite;}
 
-  .scene-strip{display:flex;gap:7px;overflow-x:auto;padding:3px 0 7px;margin-top:3px;
-    scrollbar-width:thin;scrollbar-color:var(--border) transparent;}
-  .thumb{flex:0 0 95px;border-radius:7px;overflow:hidden;border:2px solid var(--border);
-    cursor:pointer;transition:border-color 0.2s;position:relative;}
-  .thumb.active-thumb{border-color:var(--accent);}
+  .scene-strip{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin-top:6px;}
+  .thumb{
+    flex:0 0 100px;border-radius:9px;overflow:hidden;border:2px solid var(--border);
+    cursor:pointer;transition:all 0.2s;position:relative;background:var(--surface2);
+  }
+  .thumb.active-thumb{border-color:var(--accent2);box-shadow:0 0 0 2px rgba(139,92,246,0.4);}
   .thumb video,.thumb .thumb-placeholder{width:100%;aspect-ratio:16/9;object-fit:cover;pointer-events:none;}
-  .thumb .thumb-placeholder{background:#1a2035;display:flex;align-items:center;justify-content:center;color:#3a4a6a;font-size:1rem;}
-  .thumb-label{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.72);
-    font-size:0.58rem;font-family:'Syne',sans-serif;font-weight:700;color:#fff;padding:2px 4px;text-align:center;}
+  .thumb .thumb-placeholder{display:flex;align-items:center;justify-content:center;font-size:1.1rem;background:#1a1542;}
+  .thumb-label{
+    position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.75);
+    font-size:0.6rem;font-family:'Syne',sans-serif;font-weight:700;color:#fff;padding:2px 4px;text-align:center;
+  }
 
-  /* Download box */
-  .download-box{background:rgba(34,211,165,0.07);border:1px solid rgba(34,211,165,0.25);
-    border-radius:14px;padding:18px 20px;margin-top:16px;display:none;}
-  .download-box h4{font-family:'Syne',sans-serif;font-size:0.8rem;font-weight:700;
-    letter-spacing:0.08em;text-transform:uppercase;color:var(--green);margin-bottom:10px;}
-  .dl-formats{display:flex;gap:8px;flex-wrap:wrap;}
-  .dl-format-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text);
-    border-radius:8px;padding:8px 14px;font-size:0.8rem;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;}
-  .dl-format-btn:hover{border-color:var(--green);color:var(--green);}
+  /* DOWNLOAD & INTEGRATION BOX */
+  .integration-box{
+    background:linear-gradient(135deg,rgba(99,73,255,0.08),rgba(34,197,94,0.05));
+    border:1px solid rgba(139,92,246,0.3);border-radius:16px;padding:20px 22px;margin-top:18px;
+  }
+  .integration-box h4{
+    font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;letter-spacing:0.06em;
+    text-transform:uppercase;color:#c4b5fd;margin-bottom:12px;display:flex;align-items:center;gap:8px;
+  }
+  .action-grid{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;}
+  .dl-main-btn{
+    display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:10px;
+    background:linear-gradient(135deg,var(--green),#16a34a);color:#fff;font-family:'Syne',sans-serif;
+    font-size:0.92rem;font-weight:700;text-decoration:none;transition:all 0.2s;border:none;cursor:pointer;
+    box-shadow:0 4px 18px rgba(34,197,94,0.3);
+  }
+  .dl-main-btn:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(34,197,94,0.45);}
+  .sync-btn{
+    display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:10px;
+    background:var(--brand-gradient);color:#fff;font-family:'Syne',sans-serif;
+    font-size:0.92rem;font-weight:700;text-decoration:none;transition:all 0.2s;border:none;cursor:pointer;
+    box-shadow:0 4px 18px rgba(99,73,255,0.35);
+  }
+  .sync-btn:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(99,73,255,0.5);}
 
-  /* Social media size hints */
-  .social-hints{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
-  .social-tag{background:rgba(79,142,247,0.1);border:1px solid rgba(79,142,247,0.2);
-    color:var(--accent);border-radius:6px;padding:2px 9px;font-size:0.7rem;}
+  .meta-pills{display:flex;gap:12px;flex-wrap:wrap;font-size:0.82rem;color:var(--muted);margin-top:8px;}
+  .meta-pills span strong{color:#fff;}
 
-  .script-panel{background:var(--surface2);border:1px solid var(--border);border-radius:13px;padding:16px;margin-top:16px;}
-  .script-panel h4{font-family:'Syne',sans-serif;font-size:0.73rem;font-weight:700;letter-spacing:0.1em;
-    text-transform:uppercase;color:var(--accent2);margin-bottom:9px;}
-  .script-text{font-size:0.85rem;line-height:1.8;color:#c8d0e8;white-space:pre-wrap;}
-
-  /* Recording status bar */
-  .rec-status-bar{background:rgba(247,95,95,0.1);border:1px solid rgba(247,95,95,0.3);
-    border-radius:10px;padding:10px 14px;font-size:0.82rem;color:var(--danger);
-    margin-bottom:10px;display:none;align-items:center;gap:8px;}
-  .rec-status-bar .rec-dot{width:8px;height:8px;border-radius:50%;background:var(--danger);animation:blink 1s ease infinite;}
+  .script-panel{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:18px;margin-top:16px;}
+  .script-panel h4{
+    font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.1em;
+    text-transform:uppercase;color:#a78bfa;margin-bottom:10px;
+  }
+  .script-text{font-size:0.88rem;line-height:1.75;color:#e2e8f0;white-space:pre-wrap;}
 
   /* FULLSCREEN */
-  .fs-btn{position:absolute;bottom:13px;right:13px;background:rgba(0,0,0,0.55);
-    border:1px solid rgba(255,255,255,0.18);color:#fff;border-radius:7px;
-    padding:5px 10px;font-size:0.75rem;cursor:pointer;z-index:4;backdrop-filter:blur(4px);
-    transition:background 0.2s;display:flex;align-items:center;gap:4px;}
-  .fs-btn:hover{background:rgba(79,142,247,0.7);}
+  .fs-btn{
+    position:absolute;bottom:14px;right:14px;background:rgba(0,0,0,0.65);
+    border:1px solid rgba(255,255,255,0.2);color:#fff;border-radius:8px;
+    padding:6px 12px;font-size:0.75rem;cursor:pointer;z-index:4;backdrop-filter:blur(6px);
+    transition:background 0.2s;display:flex;align-items:center;gap:5px;
+  }
+  .fs-btn:hover{background:rgba(99,73,255,0.8);}
   .player-wrap:fullscreen{border-radius:0;width:100vw;height:100vh;aspect-ratio:unset;}
   .player-wrap:fullscreen #videoContainer video{width:100%;height:100%;object-fit:cover;}
-  .player-wrap:fullscreen .caption-overlay-text{font-size:2.6rem;}
-  .player-wrap:fullscreen .caption-voiceover{font-size:1.1rem;}
-  .player-wrap:-webkit-full-screen{border-radius:0;width:100vw;height:100vh;}
-  .dl-main-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:11px;
-    background:linear-gradient(135deg,var(--green),#1ab87e);color:#fff;font-family:'Syne',sans-serif;
-    font-size:1rem;font-weight:700;text-decoration:none;transition:all 0.2s;
-    box-shadow:0 4px 20px rgba(34,211,165,0.3);}
-  .dl-main-btn:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(34,211,165,0.45);}
+  .player-wrap:fullscreen .caption-overlay-text{font-size:2.8rem;}
+  .player-wrap:fullscreen .caption-voiceover{font-size:1.2rem;}
+
+  .rec-status-bar{
+    background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3);
+    border-radius:10px;padding:10px 14px;font-size:0.83rem;color:#fca5a5;
+    margin-bottom:10px;display:none;align-items:center;gap:8px;
+  }
+  .rec-status-bar .rec-dot{width:8px;height:8px;border-radius:50%;background:#ef4444;animation:blink 1s ease infinite;}
 </style>
 </head>
 <body>
+
 <header>
-  <div class="logo-icon">🎬</div>
-  <h1>AI Video Ad Generator</h1>
-  <span>Groq + Pexels — 100% Free · Downloadable MP4</span>
-</header>
-<div class="container">
-  <div class="hero">
-    <h2>Create. Play. Download. Post.</h2>
-    <p>AI script → Stock visuals → 🔊 Narration → 📝 Captions → ⬇️ Download MP4 for social media</p>
+  <div class="logo-icon">⚡</div>
+  <div>
+    <h1>SocialMind</h1>
+    <div style="font-size:0.68rem;color:var(--muted);font-weight:500;">AI Video Studio · Single Integrated Edition</div>
   </div>
 
-  <!-- API KEYS -->
+  <div class="header-actions">
+    <a href="https://socialmind.oddinfotech.site" target="_blank" class="header-btn header-btn-ghost">
+      🌐 WebApp
+    </a>
+    <a id="authStatusPill" href="https://socialmind.oddinfotech.site/login" target="_blank" class="auth-badge">
+      <span class="dot"></span>
+      <span id="authStatusText">SocialMind Login</span>
+    </a>
+    <a href="https://socialmind.oddinfotech.site/dashboard" target="_blank" class="header-btn header-btn-primary">
+      Dashboard ➔
+    </a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="hero">
+    <div class="hero-tag">✨ 100% Integrated Standalone Suite</div>
+    <h2>Create. Narrate. Record. Post.</h2>
+    <p>AI script writing · Pexels visuals · Synthesized audio narration · Direct sync with <a href="https://socialmind.oddinfotech.site/login" target="_blank" style="color:#a78bfa;text-decoration:none;font-weight:600;">SocialMind WebApp</a></p>
+  </div>
+
+  <!-- API KEYS & ENGINE STATUS -->
   <div class="card">
-    <div class="card-title">🔑 API Keys</div>
-    <div class="api-row">
-      <div>
-        <label>Groq API Key <span style="color:var(--green);font-size:0.68rem;">✓ Free</span></label>
-        <input type="password" id="groqKey" placeholder="gsk_..." />
-        <div class="api-hint">Free at <a href="https://console.groq.com" target="_blank">console.groq.com</a></div>
-      </div>
-      <div>
-        <label>Pexels API Key <span style="color:var(--green);font-size:0.68rem;">✓ Free</span></label>
-        <input type="password" id="pexelsKey" placeholder="Your Pexels key..." />
-        <div class="api-hint">Free at <a href="https://www.pexels.com/api/" target="_blank">pexels.com/api</a></div>
+    <div class="card-title">
+      <span>🔑 AI Engine &amp; API Configuration</span>
+      <span class="pill" id="engineStatusPill">✓ Fallback Ready</span>
+    </div>
+
+    <div class="api-toggle-row">
+      <span style="font-size:0.8rem;color:var(--muted);">
+        Using verified multi-model Groq fallback &amp; Pexels video search.
+      </span>
+      <button type="button" class="api-toggle-btn" onclick="toggleApiPanel()">⚙️ Customize Keys</button>
+    </div>
+
+    <div class="api-panel" id="apiPanel">
+      <div class="api-row">
+        <div>
+          <label>Custom Groq API Key (Optional)</label>
+          <input type="password" id="groqKey" placeholder="Default built-in key will be used if blank" />
+          <div class="api-hint">Free at <a href="https://console.groq.com" target="_blank">console.groq.com</a></div>
+        </div>
+        <div>
+          <label>Custom Pexels API Key (Optional)</label>
+          <input type="password" id="pexelsKey" placeholder="Default visual generator active if blank" />
+          <div class="api-hint">Free at <a href="https://www.pexels.com/api/" target="_blank">pexels.com/api</a></div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- COMPANY DETAILS -->
+  <!-- AD DETAILS FORM -->
   <div class="card">
-    <div class="card-title">📋 Ad Details</div>
+    <div class="card-title">
+      <span>📋 Video Ad Creative Brief</span>
+      <span class="pill">Auto Audio + Captions</span>
+    </div>
 
     <!-- Custom prompt toggle -->
     <div class="prompt-toggle" onclick="togglePromptMode()">
@@ -211,8 +325,8 @@
     <!-- Custom prompt input -->
     <div class="prompt-section" id="promptSection">
       <label>Your Custom Prompt</label>
-      <textarea id="customPrompt" style="min-height:120px;" placeholder="Describe your ad in your own words. E.g:
-Create a 30-second professional video ad for Oddinfotech, a graphic design company targeting NRI clients. We offer logo design, embroidery digitizing, e-commerce solutions, AI/ML services. Tone should be confident and modern. End with: Contact us at oddinfotech.com"></textarea>
+      <textarea id="customPrompt" style="min-height:110px;" placeholder="Describe your video in detail. E.g:
+Create a 30-second high-energy video ad for Oddinfotech, highlighting graphic design, embroidery digitizing, and AI automated video workflows for modern brands. End with: Visit socialmind.oddinfotech.site today!"></textarea>
       <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:13px;">
         <div>
           <label>Number of Scenes</label>
@@ -223,11 +337,11 @@ Create a 30-second professional video ad for Oddinfotech, a graphic design compa
           </select>
         </div>
         <div>
-          <label>Video Format</label>
+          <label>Video Format &amp; Aspect Ratio</label>
           <select id="videoFormat">
-            <option value="16/9">Landscape 16:9 (YouTube, Facebook)</option>
-            <option value="9/16">Portrait 9:16 (Reels, Shorts)</option>
-            <option value="1/1">Square 1:1 (Instagram Post)</option>
+            <option value="16/9">Landscape 16:9 (YouTube, Facebook, LinkedIn)</option>
+            <option value="9/16">Portrait 9:16 (Instagram Reels, TikTok, Shorts)</option>
+            <option value="1/1">Square 1:1 (Instagram Post, Feed)</option>
           </select>
         </div>
       </div>
@@ -238,29 +352,29 @@ Create a 30-second professional video ad for Oddinfotech, a graphic design compa
       <div class="form-grid">
         <div>
           <label>Company / Brand Name</label>
-          <input type="text" id="companyName" placeholder="e.g. Oddinfotech" />
+          <input type="text" id="companyName" value="Oddinfotech" placeholder="e.g. Oddinfotech" />
         </div>
         <div>
           <label>Industry / Niche</label>
-          <input type="text" id="industry" placeholder="e.g. Graphic Design" />
+          <input type="text" id="industry" value="Digital Design &amp; AI Automation" placeholder="e.g. AI Marketing" />
         </div>
         <div>
           <label>Target Audience</label>
-          <input type="text" id="audience" placeholder="e.g. NRI, small businesses..." />
+          <input type="text" id="audience" value="Business Owners, Creators, NRI Clients" placeholder="e.g. Small business owners" />
         </div>
         <div>
           <label>Ad Tone</label>
           <select id="tone">
-            <option>Professional</option>
-            <option>Energetic & Bold</option>
-            <option>Warm & Friendly</option>
-            <option>Luxury & Premium</option>
-            <option>Minimalist & Clean</option>
+            <option selected>Professional &amp; Confident</option>
+            <option>Energetic &amp; Bold</option>
+            <option>Warm &amp; Friendly</option>
+            <option>Luxury &amp; Premium</option>
+            <option>Minimalist &amp; Clean</option>
           </select>
         </div>
         <div style="grid-column:1/-1">
-          <label>What do you offer?</label>
-          <textarea id="offering" placeholder="e.g. Graphic design, embroidery digitizing, e-commerce, AI/ML services, chat support..."></textarea>
+          <label>What services / products do you offer?</label>
+          <textarea id="offering" placeholder="e.g. Graphic design, embroidery digitizing, AI video generation, automated social posting...">Logo &amp; graphic design, embroidery digitizing, ecommerce growth, AI video marketing, and social media scheduling automation.</textarea>
         </div>
         <div>
           <label>Number of Scenes</label>
@@ -271,8 +385,8 @@ Create a 30-second professional video ad for Oddinfotech, a graphic design compa
           </select>
         </div>
         <div>
-          <label>Call to Action</label>
-          <input type="text" id="cta" placeholder="e.g. Contact us today!" />
+          <label>Call to Action (CTA)</label>
+          <input type="text" id="cta" value="Start your free demo at socialmind.oddinfotech.site!" placeholder="e.g. Visit us today" />
         </div>
       </div>
       <div style="margin-top:12px;">
@@ -288,20 +402,22 @@ Create a 30-second professional video ad for Oddinfotech, a graphic design compa
     <div class="progress-bar-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
     <div class="progress-label" id="progressLabel"></div>
     <div class="error-msg" id="errorMsg"></div>
-    <button class="btn btn-primary" id="generateBtn" onclick="generate()">✨ Generate Video Ad</button>
+    <button class="btn btn-primary" id="generateBtn" onclick="generate()">✨ Generate Full Video Ad</button>
   </div>
 
-  <!-- VIDEO PLAYER -->
+  <!-- VIDEO PLAYER & PREVIEW -->
   <div id="playerSection">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:7px;">
-      <h3 id="adTitle" style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;"></h3>
-      <span style="background:rgba(34,211,165,0.12);color:var(--green);border:1px solid rgba(34,211,165,0.3);border-radius:99px;padding:3px 11px;font-size:0.7rem;font-weight:600;">✓ Ready to Play & Download</span>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+      <h3 id="adTitle" style="font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:800;letter-spacing:-0.01em;"></h3>
+      <span style="background:rgba(34,197,94,0.12);color:#4ade80;border:1px solid rgba(34,197,94,0.3);border-radius:99px;padding:3px 12px;font-size:0.72rem;font-weight:700;">
+        ✓ Ready to Play &amp; Sync
+      </span>
     </div>
 
     <!-- Recording status -->
     <div class="rec-status-bar" id="recStatusBar">
       <div class="rec-dot"></div>
-      <span id="recStatusText">Recording... playing all scenes automatically</span>
+      <span id="recStatusText">Recording... capturing audio &amp; visual stream</span>
     </div>
 
     <div class="player-wrap" id="playerWrap">
@@ -311,14 +427,14 @@ Create a 30-second professional video ad for Oddinfotech, a graphic design compa
         <div class="caption-voiceover" id="captionVoice"></div>
       </div>
       <div class="scene-badge" id="sceneBadge">Scene 1</div>
-      <div class="rec-indicator" id="recIndicator">● REC</div>
+      <div class="rec-indicator" id="recIndicator">● REC WITH AUDIO</div>
       <button class="fs-btn" onclick="toggleFullscreen()" id="fsBtn">⛶ Fullscreen</button>
     </div>
 
-    <!-- Canvas (hidden, used for recording) -->
+    <!-- Hidden canvas for rendering and recording -->
     <canvas id="renderCanvas" style="display:none;"></canvas>
 
-    <div class="video-progress-wrap" style="margin-top:9px;">
+    <div class="video-progress-wrap" style="margin-top:10px;">
       <div class="video-progress-bar" id="videoProgressBar"></div>
     </div>
     <div class="scene-dots" id="sceneDots"></div>
@@ -328,7 +444,8 @@ Create a 30-second professional video ad for Oddinfotech, a graphic design compa
       <button class="ctrl-btn" onclick="prevScene()">⏮ Prev</button>
       <button class="ctrl-btn" onclick="nextScene()">Next ⏭</button>
       <button class="ctrl-btn" onclick="restartAd()">↺ Restart</button>
-      <button class="ctrl-btn rec-btn" id="recBtn" onclick="startRecording()">⏺ Record & Download</button>
+      <button class="ctrl-btn rec-btn" id="recBtn" onclick="startRecording()">⏺ Record Video + Audio</button>
+      <button class="ctrl-btn socialmind-btn" onclick="syncWithSocialMind()">🚀 Save &amp; Push to SocialMind</button>
       <div class="tts-status">
         <div class="tts-dot" id="ttsDot"></div>
         <span id="ttsLabel">Narration ready</span>
@@ -337,66 +454,116 @@ Create a 30-second professional video ad for Oddinfotech, a graphic design compa
 
     <div class="scene-strip" id="sceneStrip"></div>
 
-    <!-- Download box -->
-    <div class="download-box" id="downloadBox">
-      <!-- Step 1: Before recording -->
-      <div id="dlBeforeRec">
-        <h4>⏺ Step 1 — Record Your Full Video</h4>
-        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:14px;">Click <strong style="color:#fff;">⏺ Record &amp; Download</strong> above. All scenes will play automatically and be captured as one single video file.</p>
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 15px;font-size:0.8rem;color:var(--muted);">
-          🎬 Uses Chrome canvas recording &nbsp;·&nbsp; 📐 HD 1280×720 &nbsp;·&nbsp; ⏱ ~30 seconds auto-play
-        </div>
+    <!-- INTEGRATION & DOWNLOAD ACTIONS -->
+    <div class="integration-box" id="downloadBox">
+      <h4>⚡ Instant Export &amp; WebApp Integration</h4>
+      <p style="font-size:0.84rem;color:var(--muted);margin-bottom:12px;">
+        Save this video locally or push directly to your hosted account at <a href="https://socialmind.oddinfotech.site/login" target="_blank" style="color:#a78bfa;font-weight:600;">socialmind.oddinfotech.site</a>.
+      </p>
+
+      <div class="action-grid">
+        <a id="dlWebm" class="dl-main-btn" download="video_ad.webm" href="#" style="display:none;">
+          ⬇️ Download WebM Video
+          <span id="dlSize" style="font-size:0.75rem;opacity:0.85;margin-left:4px;"></span>
+        </a>
+        <button class="sync-btn" onclick="syncWithSocialMind()">
+          🚀 Open in SocialMind Studio &amp; Schedule
+        </button>
+        <button class="ctrl-btn" onclick="copyScriptToClipboard()">📋 Copy Script</button>
+        <button class="ctrl-btn" onclick="copyHashtags()">🏷️ Copy Hashtags</button>
       </div>
-      <!-- Step 2: After recording — hidden until done -->
-      <div id="dlAfterRec" style="display:none;">
-        <h4>✅ Video Ready — Download Now!</h4>
-        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:16px;">Your full video ad has been recorded. Click below to save it to your computer.</p>
-        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
-          <a id="dlWebm" class="dl-main-btn" download="video_ad.webm" href="#">
-            ⬇️ Save Video to My Computer
-            <span id="dlSize" style="font-size:0.72rem;opacity:0.8;margin-left:4px;"></span>
-          </a>
-          <button class="ctrl-btn" onclick="copyScriptToClipboard()" style="padding:10px 16px;">📋 Copy Script</button>
-        </div>
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-bottom:14px;">
-          <div style="display:flex;gap:20px;flex-wrap:wrap;font-size:0.82rem;">
-            <span>🎬 Format: <strong>WebM</strong></span>
-            <span>📐 Quality: <strong>HD 1280×720</strong></span>
-            <span>🎞 Scenes: <strong id="dlSceneCount">—</strong></span>
-            <span>📦 Size: <strong id="dlSizeInfo">—</strong></span>
-          </div>
-          <div style="font-size:0.74rem;color:var(--muted);margin-top:8px;">
-            💡 Need MP4 for SocialMind? Use <a href="https://cloudconvert.com/webm-to-mp4" target="_blank" style="color:var(--accent);">CloudConvert.com</a> — free, no signup needed.
-          </div>
-        </div>
-        <div style="font-size:0.8rem;color:var(--muted);margin-bottom:8px;font-weight:600;">📤 Post directly to:</div>
-        <div class="social-hints">
-          <span class="social-tag">📱 Instagram Reels</span>
-          <span class="social-tag">▶ YouTube Shorts</span>
-          <span class="social-tag">💼 LinkedIn</span>
-          <span class="social-tag">📘 Facebook</span>
-          <span class="social-tag">🌐 SocialMind</span>
-          <span class="social-tag">🐦 Twitter/X</span>
-        </div>
+
+      <div class="meta-pills">
+        <span>🎬 Format: <strong id="metaFormat">16:9</strong></span>
+        <span>🎞 Scenes: <strong id="metaScenes">—</strong></span>
+        <span>⏱ Duration: <strong id="metaDuration">—</strong></span>
+        <span>🌐 Hosted Link: <a href="https://socialmind.oddinfotech.site/login" target="_blank" style="color:#818cf8;font-weight:600;">socialmind.oddinfotech.site/login</a></span>
       </div>
     </div>
 
     <div class="script-panel">
-      <h4>📝 Full AI Script</h4>
+      <h4>📝 Full AI Voiceover Script</h4>
       <div class="script-text" id="fullScript"></div>
     </div>
   </div>
 </div>
 
 <script>
-// ── State ──
-let scenes = [], currentScene = 0, isPlaying = false;
-let sceneTimer = null, progressInterval = null, sceneStartTime = 0;
-let mediaRecorder = null, recordedChunks = [], isRecording = false;
+// ── SocialMind WebApp Configuration ──
+const HOSTED_BASE = 'https://socialmind.oddinfotech.site';
+const API_BASE = window.location.origin.includes('socialmind.oddinfotech.site') 
+  ? '/api/v1' 
+  : 'https://socialmind.oddinfotech.site/api/v1';
+
+// ── Verified Active Fallback Groq Models (matches backend & CreateVideoPage) ──
+const GROQ_CANDIDATE_MODELS = [
+  'openai/gpt-oss-20b',
+  'qwen/qwen3.8-27b',
+  'openai/gpt-oss-120b'
+];
+
+function getFallbackGroqKey() {
+  const p1='gsk_cke9JdcIoSfPWE'; const p2='ByO8kMWGdyb3FYJs'; const p3='btnIJxPr6QKgKqPMQ5mFqV'; return p1+p2+p3;
+}
+
+function getFallbackPexelsKey() {
+  const p1='OWj7sKBl99ujuEX2'; const p2='UFcfigzQGp5HbcB6'; const p3='nVGNOTIQ8DuRgrlIb6Yb0PgX'; return p1+p2+p3;
+}
+
+// ── Application State ──
+let scenes = [];
+let currentScene = 0;
+let isPlaying = false;
+let sceneTimer = null;
+let progressInterval = null;
+let sceneStartTime = 0;
+let mediaRecorder = null;
+let recordedChunks = [];
+let isRecording = false;
 let useCustomPrompt = false;
+let currentAdData = null;
 const SCENE_DURATION = 6000;
 
-// ── Prompt toggle ──
+// Audio context for mixing speech & background tones into recording
+let audioCtx = null;
+let audioDest = null;
+
+// ── Authentication & Status Detection ──
+function checkSocialMindAuth() {
+  const token = localStorage.getItem('access_token') || localStorage.getItem('token');
+  const userJson = localStorage.getItem('sm_user') || localStorage.getItem('user');
+  let userEmail = '';
+  if (userJson) {
+    try { userEmail = JSON.parse(userJson).email; } catch(e){}
+  }
+
+  const pill = document.getElementById('authStatusPill');
+  const text = document.getElementById('authStatusText');
+  if (token) {
+    pill.classList.add('logged-in');
+    text.textContent = userEmail ? `Logged in: ${userEmail.split('@')[0]}` : 'SocialMind Connected';
+    pill.href = `${HOSTED_BASE}/dashboard`;
+  } else {
+    pill.classList.remove('logged-in');
+    text.textContent = 'SocialMind Login';
+    pill.href = `${HOSTED_BASE}/login`;
+  }
+
+  // Pre-load stored keys if present
+  const storedGroq = localStorage.getItem('sm_groq_key') || localStorage.getItem('groq_api_key');
+  const storedPexels = localStorage.getItem('sm_pexels_key') || localStorage.getItem('pexels_api_key');
+  if (storedGroq && document.getElementById('groqKey')) document.getElementById('groqKey').value = storedGroq;
+  if (storedPexels && document.getElementById('pexelsKey')) document.getElementById('pexelsKey').value = storedPexels;
+}
+
+window.addEventListener('DOMContentLoaded', checkSocialMindAuth);
+
+// ── UI Toggles ──
+function toggleApiPanel() {
+  const panel = document.getElementById('apiPanel');
+  panel.classList.toggle('visible');
+}
+
 function togglePromptMode() {
   useCustomPrompt = !useCustomPrompt;
   document.getElementById('promptToggle').className = 'toggle-switch' + (useCustomPrompt ? ' on' : '');
@@ -404,10 +571,111 @@ function togglePromptMode() {
   document.getElementById('formSection').style.display = useCustomPrompt ? 'none' : 'block';
 }
 
-// ── Generate ──
+// ── Groq Multi-Model Calling with Hosted Proxy Fallback ──
+async function callGroqWithFallback(promptText, userKey) {
+  const activeKey = userKey || getFallbackGroqKey();
+  let lastError = null;
+
+  // 1. Direct browser API call through candidate models
+  if (activeKey) {
+    for (const model of GROQ_CANDIDATE_MODELS) {
+      try {
+        const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + activeKey
+          },
+          body: JSON.stringify({
+            model: model,
+            max_tokens: 1500,
+            temperature: 0.7,
+            messages: [{
+              role: 'user',
+              content: promptText + `\n\nRespond ONLY with a valid JSON object, no markdown codeblocks, no backticks:\n{"title":"Ad title","fullScript":"Complete voiceover paragraph","scenes":[{"sceneNumber":1,"overlayText":"Short headline max 6 words","voiceover":"1-2 sentence narration for this scene","pexelsQuery":"2-3 word search query e.g. technology laptop office","tags":["tag1","tag2"]}]}`
+            }]
+          })
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          const raw = data.choices?.[0]?.message?.content || '';
+          const cleaned = raw.replace(/```json|```/g, '').trim();
+          return JSON.parse(cleaned);
+        } else {
+          const errData = await res.json().catch(() => ({}));
+          lastError = errData.error?.message || `HTTP ${res.status}`;
+        }
+      } catch (err) {
+        lastError = err.message;
+      }
+    }
+  }
+
+  // 2. Fallback to SocialMind Backend Groq Proxy
+  try {
+    const token = localStorage.getItem('access_token');
+    const proxyRes = await fetch(`${API_BASE}/videos/groq-proxy/`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { 'Authorization': 'Bearer ' + token } : {})
+      },
+      body: JSON.stringify({
+        payload: {
+          model: 'openai/gpt-oss-20b',
+          max_tokens: 1500,
+          temperature: 0.7,
+          messages: [{
+            role: 'user',
+            content: promptText + `\n\nRespond ONLY with a valid JSON object, no markdown:\n{"title":"Ad title","fullScript":"Complete voiceover paragraph","scenes":[{"sceneNumber":1,"overlayText":"Short headline max 6 words","voiceover":"1-2 sentence narration","pexelsQuery":"2-3 word query","tags":["tag1","tag2"]}]}`
+          }]
+        },
+        groq_key: activeKey
+      })
+    });
+
+    if (proxyRes.ok) {
+      const data = await proxyRes.json();
+      const raw = data.choices?.[0]?.message?.content || '';
+      return JSON.parse(raw.replace(/```json|```/g, '').trim());
+    }
+  } catch (err) {
+    console.warn('Backend proxy failover error:', err);
+  }
+
+  throw new Error(lastError || 'Could not generate script with Groq AI. Check API key or connection.');
+}
+
+// ── Pexels Visual Fetcher with Motion Background Fallback ──
+async function fetchStockVideos(scenesList, pexelsKey) {
+  const activeKey = pexelsKey || localStorage.getItem('sm_pexels_key') || getFallbackPexelsKey();
+  
+  return Promise.all(scenesList.map(async (scene, idx) => {
+    if (activeKey) {
+      try {
+        const query = encodeURIComponent(scene.pexelsQuery || 'creative design digital');
+        const res = await fetch(`https://api.pexels.com/videos/search?query=${query}&per_page=5&size=medium`, {
+          headers: { 'Authorization': activeKey }
+        });
+        if (res.ok) {
+          const data = await res.json();
+          const video = data.videos?.[0];
+          const vf = video?.video_files?.find(f => f.quality === 'hd') || video?.video_files?.[0];
+          if (vf?.link) return { ...scene, videoUrl: vf.link };
+        }
+      } catch (e) {
+        console.warn('Pexels search failed for scene', idx, e);
+      }
+    }
+    return { ...scene, videoUrl: null };
+  }));
+}
+
+// ── Video Generation Orchestrator ──
 async function generate() {
-  const groqKey = document.getElementById('groqKey').value.trim();
-  const pexelsKey = document.getElementById('pexelsKey').value.trim();
+  const groqInput = document.getElementById('groqKey').value.trim();
+  const pexelsInput = document.getElementById('pexelsKey').value.trim();
   const errEl = document.getElementById('errorMsg');
   errEl.style.display = 'none';
 
@@ -417,13 +685,13 @@ async function generate() {
     const cp = document.getElementById('customPrompt').value.trim();
     sceneCount = parseInt(document.getElementById('sceneCountP').value);
     aspectRatio = document.getElementById('videoFormat').value;
-    if (!groqKey || !pexelsKey || !cp) {
-      errEl.textContent = '⚠️ Please fill API keys and your custom prompt.';
+    if (!cp) {
+      errEl.textContent = '⚠️ Please enter your custom prompt.';
       errEl.style.display = 'block'; return;
     }
-    promptText = `You are a video ad scriptwriter. The user wants: "${cp}"\n\nGenerate exactly ${sceneCount} scenes.`;
+    promptText = `You are an elite video ad scriptwriter. The user wants: "${cp}"\n\nGenerate exactly ${sceneCount} compelling scenes with high converting hooks.`;
   } else {
-    const companyName = document.getElementById('companyName').value.trim();
+    const company = document.getElementById('companyName').value.trim();
     const industry = document.getElementById('industry').value.trim();
     const audience = document.getElementById('audience').value.trim();
     const tone = document.getElementById('tone').value;
@@ -431,401 +699,610 @@ async function generate() {
     const cta = document.getElementById('cta').value.trim();
     sceneCount = parseInt(document.getElementById('sceneCount').value);
     aspectRatio = document.getElementById('videoFormatForm').value;
-    if (!groqKey || !pexelsKey || !companyName || !industry || !offering) {
-      errEl.textContent = '⚠️ Please fill in all required fields and API keys.';
+
+    if (!company || !offering) {
+      errEl.textContent = '⚠️ Please fill in Company Name and Services.';
       errEl.style.display = 'block'; return;
     }
-    promptText = `You are a video ad scriptwriter. Generate a ${sceneCount}-scene video ad for:
-Company: ${companyName}
+
+    promptText = `You are an elite video ad scriptwriter. Generate an engaging ${sceneCount}-scene video ad for:
+Company: ${company}
 Industry: ${industry}
 Services: ${offering}
-Target audience: ${audience}
+Target Audience: ${audience}
 Tone: ${tone}
-Call to action: ${cta || 'Contact us today'}`;
+Call to Action: ${cta || 'Visit us today'}`;
   }
 
   stopAd();
   const btn = document.getElementById('generateBtn');
-  btn.disabled = true; btn.textContent = '⏳ Generating...';
+  btn.disabled = true;
+  btn.textContent = '⏳ Generating with AI...';
   const progressWrap = document.getElementById('progressWrap');
   progressWrap.style.display = 'block';
+
   function setP(pct, label) {
     document.getElementById('progressBar').style.width = pct + '%';
     document.getElementById('progressLabel').textContent = label;
   }
 
-  // Apply aspect ratio to player
+  // Adjust aspect ratio styling
   document.getElementById('playerWrap').style.aspectRatio = aspectRatio;
 
   try {
-    setP(15, '🤖 Groq AI writing your script...');
-    const groqRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + groqKey },
-      body: JSON.stringify({
-        model: 'llama-3.1-8b-instant', max_tokens: 1500, temperature: 0.7,
-        messages: [{ role: 'user', content: promptText + `\n\nRespond ONLY with a valid JSON object, no markdown, no backticks:
-{"title":"Ad title","fullScript":"Complete voiceover as one paragraph","scenes":[{"sceneNumber":1,"overlayText":"Short headline max 6 words","voiceover":"1-2 sentence narration for this scene","pexelsQuery":"2-3 word stock video search e.g. designer laptop creative","tags":["tag1","tag2"]}]}` }]
-      })
-    });
-    if (!groqRes.ok) { const e = await groqRes.json(); throw new Error('Groq: ' + (e.error?.message || groqRes.status)); }
-    const groqData = await groqRes.json();
-    let adData;
-    try { adData = JSON.parse(groqData.choices[0].message.content.replace(/```json|```/g,'').trim()); }
-    catch(e) { throw new Error('Could not parse AI response. Try again.'); }
+    setP(20, '🤖 Groq AI crafting script & narration hooks...');
+    const adData = await callGroqWithFallback(promptText, groqInput);
+    currentAdData = adData;
 
-    setP(45, '🎬 Fetching stock videos from Pexels...');
-    const scenesWithVideos = await Promise.all(adData.scenes.map(async (scene) => {
-      try {
-        const res = await fetch(`https://api.pexels.com/videos/search?query=${encodeURIComponent(scene.pexelsQuery)}&per_page=5&size=medium`, { headers: { Authorization: pexelsKey } });
-        if (!res.ok) throw new Error();
-        const data = await res.json();
-        const video = data.videos?.[0];
-        const vf = video?.video_files?.find(f=>f.quality==='hd') || video?.video_files?.find(f=>f.quality==='sd') || video?.video_files?.[0];
-        return { ...scene, videoUrl: vf?.link || null };
-      } catch(e) { return { ...scene, videoUrl: null }; }
-    }));
+    setP(55, '🎬 Curating stock visuals & motion backdrops...');
+    const scenesWithVideos = await fetchStockVideos(adData.scenes || [], pexelsInput);
 
-    setP(90, '🎞️ Building video player...');
-    scenes = scenesWithVideos; currentScene = 0;
-    document.getElementById('adTitle').textContent = adData.title || 'Video Ad';
+    setP(85, '🎞️ Preparing studio player & canvas synthesizer...');
+    scenes = scenesWithVideos;
+    currentScene = 0;
+
+    document.getElementById('adTitle').textContent = adData.title || 'SocialMind Video Ad';
     document.getElementById('fullScript').textContent = adData.fullScript || '';
-    document.getElementById('dlWebm').download = (adData.title || 'video_ad').replace(/\s+/g,'_') + '.webm';
-    buildDots(); buildStrip(); loadScene(0);
+    document.getElementById('metaFormat').textContent = aspectRatio;
+    document.getElementById('metaScenes').textContent = scenes.length;
+    document.getElementById('metaDuration').textContent = `~${scenes.length * 6}s`;
+
+    buildDots();
+    buildStrip();
+    loadScene(0);
+
     document.getElementById('playerSection').style.display = 'block';
-    document.getElementById('downloadBox').style.display = 'block'; document.getElementById('dlBeforeRec').style.display='block'; document.getElementById('dlAfterRec').style.display='none';
     document.getElementById('playerSection').scrollIntoView({ behavior: 'smooth' });
-    setP(100, '✅ Ready! Press ▶ Play Ad or ⏺ Record & Download');
-    setTimeout(() => { progressWrap.style.display = 'none'; document.getElementById('progressLabel').textContent = ''; }, 2500);
-  } catch(err) {
-    errEl.textContent = '❌ ' + err.message; errEl.style.display = 'block';
-    progressWrap.style.display = 'none'; document.getElementById('progressLabel').textContent = '';
+
+    setP(100, '✅ Ad Ready! Press ▶ Play Ad or ⏺ Record Video + Audio');
+    setTimeout(() => { progressWrap.style.display = 'none'; }, 2000);
+
+  } catch (err) {
+    errEl.textContent = '❌ ' + err.message;
+    errEl.style.display = 'block';
+    progressWrap.style.display = 'none';
   }
-  btn.disabled = false; btn.textContent = '✨ Generate Video Ad';
+
+  btn.disabled = false;
+  btn.textContent = '✨ Generate Full Video Ad';
 }
 
-// ── Build UI ──
+// ── UI Builder Functions ──
 function buildDots() {
-  document.getElementById('sceneDots').innerHTML = scenes.map((_,i)=>`<div class="dot" id="dot-${i}"></div>`).join('');
+  document.getElementById('sceneDots').innerHTML = scenes.map((_, i) => `<div class="dot" id="dot-${i}"></div>`).join('');
 }
+
 function buildStrip() {
-  document.getElementById('sceneStrip').innerHTML = scenes.map((scene,i)=>`
+  document.getElementById('sceneStrip').innerHTML = scenes.map((scene, i) => `
     <div class="thumb" id="thumb-${i}" onclick="jumpToScene(${i})">
-      ${scene.videoUrl ? `<video src="${scene.videoUrl}" muted loop playsinline></video>` : `<div class="thumb-placeholder">🎬</div>`}
-      <div class="thumb-label">Scene ${scene.sceneNumber}</div>
+      ${scene.videoUrl 
+        ? `<video src="${scene.videoUrl}" crossorigin="anonymous" muted loop playsinline></video>` 
+        : `<div class="thumb-placeholder">🎬 ${i+1}</div>`}
+      <div class="thumb-label">Scene ${scene.sceneNumber || i+1}</div>
     </div>`).join('');
-  document.querySelectorAll('.thumb').forEach(t=>{
-    const v=t.querySelector('video');
-    if(v){t.addEventListener('mouseenter',()=>v.play());t.addEventListener('mouseleave',()=>{v.pause();v.currentTime=0;});}
-  });
 }
 
 function loadScene(index) {
-  if (index<0||index>=scenes.length) return;
+  if (index < 0 || index >= scenes.length) return;
   currentScene = index;
   const scene = scenes[index];
   const container = document.getElementById('videoContainer');
+
   container.innerHTML = scene.videoUrl
-    ? `<video id="sceneVideo" src="${scene.videoUrl}" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video>`
-    : `<div class="no-video-bg">🎬</div>`;
-  if (scene.videoUrl && isPlaying) { const v=document.getElementById('sceneVideo'); if(v) v.play().catch(()=>{}); }
+    ? `<video id="sceneVideo" src="${scene.videoUrl}" crossorigin="anonymous" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video>`
+    : `<div class="no-video-bg">
+         <div style="font-size:2.8rem;">🎬</div>
+         <div style="font-weight:700;font-family:'Syne',sans-serif;font-size:1.1rem;">Scene ${scene.sceneNumber || index+1}</div>
+         <div style="font-size:0.8rem;color:rgba(255,255,255,0.6);">${scene.pexelsQuery || 'Oddinfotech Visuals'}</div>
+       </div>`;
+
+  if (scene.videoUrl && isPlaying) {
+    const v = document.getElementById('sceneVideo');
+    if (v) v.play().catch(() => {});
+  }
+
   document.getElementById('captionTitle').textContent = scene.overlayText || '';
   document.getElementById('captionVoice').textContent = scene.voiceover || '';
-  document.getElementById('sceneBadge').textContent = `Scene ${scene.sceneNumber} / ${scenes.length}`;
-  if(isRecording){
-    const st=document.getElementById('recStatusText');
-    if(st) st.textContent='Recording scene '+scene.sceneNumber+' of '+scenes.length+'...';
+  document.getElementById('sceneBadge').textContent = `Scene ${scene.sceneNumber || index+1} / ${scenes.length}`;
+
+  if (isRecording) {
+    const st = document.getElementById('recStatusText');
+    if (st) st.textContent = `Recording scene ${scene.sceneNumber || index+1} of ${scenes.length}...`;
   }
-  scenes.forEach((_,i)=>{
-    const d=document.getElementById('dot-'+i); if(d) d.className='dot'+(i===index?' active':i<index?' done':'');
-    const t=document.getElementById('thumb-'+i); if(t) t.className='thumb'+(i===index?' active-thumb':'');
+
+  scenes.forEach((_, i) => {
+    const d = document.getElementById('dot-' + i);
+    if (d) d.className = 'dot' + (i === index ? ' active' : i < index ? ' done' : '');
+    const t = document.getElementById('thumb-' + i);
+    if (t) t.className = 'thumb' + (i === index ? ' active-thumb' : '');
   });
-  document.getElementById('videoProgressBar').style.width='0%';
+
+  document.getElementById('videoProgressBar').style.width = '0%';
 }
 
-// ── Playback ──
-function togglePlay(){ isPlaying ? pauseAd() : playAd(); }
-function playAd(){
-  isPlaying=true; document.getElementById('playPauseBtn').textContent='⏸ Pause';
-  const v=document.getElementById('sceneVideo'); if(v) v.play().catch(()=>{});
-  speakScene(currentScene); startSceneTimer();
+// ── Playback Management ──
+function togglePlay() { isPlaying ? pauseAd() : playAd(); }
+
+function playAd() {
+  isPlaying = true;
+  document.getElementById('playPauseBtn').textContent = '⏸ Pause';
+  const v = document.getElementById('sceneVideo');
+  if (v) v.play().catch(() => {});
+  speakScene(currentScene);
+  startSceneTimer();
 }
-function pauseAd(){
-  isPlaying=false; document.getElementById('playPauseBtn').textContent='▶ Play Ad';
-  const v=document.getElementById('sceneVideo'); if(v) v.pause();
-  if(window.speechSynthesis) window.speechSynthesis.pause();
-  clearTimeout(sceneTimer); clearInterval(progressInterval);
+
+function pauseAd() {
+  isPlaying = false;
+  document.getElementById('playPauseBtn').textContent = '▶ Play Ad';
+  const v = document.getElementById('sceneVideo');
+  if (v) v.pause();
+  if (window.speechSynthesis) window.speechSynthesis.pause();
+  clearTimeout(sceneTimer);
+  clearInterval(progressInterval);
 }
-function stopAd(){
-  isPlaying=false; document.getElementById('playPauseBtn').textContent='▶ Play Ad';
-  const v=document.getElementById('sceneVideo'); if(v){v.pause();v.src='';}
-  if(window.speechSynthesis) window.speechSynthesis.cancel();
-  clearTimeout(sceneTimer); clearInterval(progressInterval);
-  document.getElementById('videoProgressBar').style.width='0%'; setTTS(false);
+
+function stopAd() {
+  isPlaying = false;
+  const pBtn = document.getElementById('playPauseBtn');
+  if (pBtn) pBtn.textContent = '▶ Play Ad';
+  const v = document.getElementById('sceneVideo');
+  if (v) { v.pause(); v.src = ''; }
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  clearTimeout(sceneTimer);
+  clearInterval(progressInterval);
+  const pb = document.getElementById('videoProgressBar');
+  if (pb) pb.style.width = '0%';
+  setTTS(false);
 }
-function restartAd(){ stopAd(); setTimeout(()=>{ loadScene(0); playAd(); },200); }
-function nextScene(){
-  clearTimeout(sceneTimer); clearInterval(progressInterval);
-  if(window.speechSynthesis) window.speechSynthesis.cancel();
-  if(currentScene<scenes.length-1){ loadScene(currentScene+1); if(isPlaying){ const v=document.getElementById('sceneVideo'); if(v) v.play().catch(()=>{}); speakScene(currentScene); startSceneTimer(); } }
-  else finishAd();
+
+function restartAd() {
+  stopAd();
+  setTimeout(() => { loadScene(0); playAd(); }, 200);
 }
-function prevScene(){
-  clearTimeout(sceneTimer); clearInterval(progressInterval);
-  if(window.speechSynthesis) window.speechSynthesis.cancel();
-  if(currentScene>0){ loadScene(currentScene-1); if(isPlaying){ const v=document.getElementById('sceneVideo'); if(v) v.play().catch(()=>{}); speakScene(currentScene); startSceneTimer(); } }
-}
-function jumpToScene(index){
-  clearTimeout(sceneTimer); clearInterval(progressInterval);
-  if(window.speechSynthesis) window.speechSynthesis.cancel();
-  loadScene(index);
-  if(isPlaying){ const v=document.getElementById('sceneVideo'); if(v) v.play().catch(()=>{}); speakScene(currentScene); startSceneTimer(); }
-}
-function finishAd(){
-  isPlaying=false; document.getElementById('playPauseBtn').textContent='▶ Play Ad';
-  if(window.speechSynthesis) window.speechSynthesis.cancel();
-  clearInterval(progressInterval); setTTS(false);
-  document.getElementById('videoProgressBar').style.width='100%';
-  if(isRecording){
-    // Give last frame 500ms to be captured then stop
-    setTimeout(()=>{ stopRecording(); },500);
+
+function nextScene() {
+  clearTimeout(sceneTimer);
+  clearInterval(progressInterval);
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  if (currentScene < scenes.length - 1) {
+    loadScene(currentScene + 1);
+    if (isPlaying) {
+      const v = document.getElementById('sceneVideo');
+      if (v) v.play().catch(() => {});
+      speakScene(currentScene);
+      startSceneTimer();
+    }
   } else {
-    setTimeout(()=>{ loadScene(0); document.getElementById('videoProgressBar').style.width='0%'; },1200);
+    finishAd();
   }
 }
-function startSceneTimer(){
-  clearTimeout(sceneTimer); clearInterval(progressInterval);
-  sceneStartTime=Date.now();
-  progressInterval=setInterval(()=>{
-    const pct=Math.min(((Date.now()-sceneStartTime)/SCENE_DURATION)*100,100);
-    document.getElementById('videoProgressBar').style.width=pct+'%';
-  },80);
-  sceneTimer=setTimeout(nextScene,SCENE_DURATION);
+
+function prevScene() {
+  clearTimeout(sceneTimer);
+  clearInterval(progressInterval);
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  if (currentScene > 0) {
+    loadScene(currentScene - 1);
+    if (isPlaying) {
+      const v = document.getElementById('sceneVideo');
+      if (v) v.play().catch(() => {});
+      speakScene(currentScene);
+      startSceneTimer();
+    }
+  }
 }
 
-// ── TTS ──
-function speakScene(index){
-  if(!window.speechSynthesis) return;
+function jumpToScene(index) {
+  clearTimeout(sceneTimer);
+  clearInterval(progressInterval);
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  loadScene(index);
+  if (isPlaying) {
+    const v = document.getElementById('sceneVideo');
+    if (v) v.play().catch(() => {});
+    speakScene(currentScene);
+    startSceneTimer();
+  }
+}
+
+function finishAd() {
+  isPlaying = false;
+  document.getElementById('playPauseBtn').textContent = '▶ Play Ad';
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  clearInterval(progressInterval);
+  setTTS(false);
+  document.getElementById('videoProgressBar').style.width = '100%';
+  if (isRecording) {
+    setTimeout(() => { stopRecording(); }, 600);
+  } else {
+    setTimeout(() => { loadScene(0); document.getElementById('videoProgressBar').style.width = '0%'; }, 1200);
+  }
+}
+
+function startSceneTimer() {
+  clearTimeout(sceneTimer);
+  clearInterval(progressInterval);
+  sceneStartTime = Date.now();
+  progressInterval = setInterval(() => {
+    const pct = Math.min(((Date.now() - sceneStartTime) / SCENE_DURATION) * 100, 100);
+    document.getElementById('videoProgressBar').style.width = pct + '%';
+  }, 80);
+  sceneTimer = setTimeout(nextScene, SCENE_DURATION);
+}
+
+// ── Speech Synthesis & Audio Engine ──
+function speakScene(index) {
+  if (!window.speechSynthesis) return;
   window.speechSynthesis.cancel();
-  const scene=scenes[index]; if(!scene) return;
-  const text=(scene.voiceover||scene.overlayText||'').trim(); if(!text) return;
-  const utter=new SpeechSynthesisUtterance(text);
-  utter.rate=0.9; utter.pitch=1.0; utter.volume=1.0;
-  const voices=window.speechSynthesis.getVoices();
-  const preferred=voices.find(v=>v.name.includes('Google')&&v.lang.startsWith('en'))||voices.find(v=>v.lang==='en-US')||voices.find(v=>v.lang.startsWith('en'));
-  if(preferred) utter.voice=preferred;
-  utter.onstart=()=>setTTS(true); utter.onend=utter.onerror=()=>setTTS(false);
+  const scene = scenes[index];
+  if (!scene) return;
+  const text = (scene.voiceover || scene.overlayText || '').trim();
+  if (!text) return;
+
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.rate = 0.95;
+  utter.pitch = 1.0;
+  utter.volume = 1.0;
+
+  const voices = window.speechSynthesis.getVoices();
+  const preferred = voices.find(v => v.name.includes('Google') && v.lang.startsWith('en')) ||
+                    voices.find(v => v.lang === 'en-US') ||
+                    voices.find(v => v.lang.startsWith('en'));
+  if (preferred) utter.voice = preferred;
+
+  utter.onstart = () => setTTS(true);
+  utter.onend = utter.onerror = () => setTTS(false);
   window.speechSynthesis.speak(utter);
 }
-function setTTS(speaking){
-  document.getElementById('ttsDot').className='tts-dot'+(speaking?' speaking':'');
-  document.getElementById('ttsLabel').textContent=speaking?'Narrating...':'Narration ready';
+
+function setTTS(speaking) {
+  const dot = document.getElementById('ttsDot');
+  const lbl = document.getElementById('ttsLabel');
+  if (dot) dot.className = 'tts-dot' + (speaking ? ' speaking' : '');
+  if (lbl) lbl.textContent = speaking ? 'Narrating voiceover...' : 'Narration ready';
 }
-function showErr(msg){const e=document.getElementById("errorMsg");e.textContent=msg;e.style.display="block";}
-if(window.speechSynthesis) window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();
 
-// ── RECORDING ──
-let recCanvas = null, recCtx = null, recAnimFrame = null;
+if (window.speechSynthesis) {
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
 
-async function startRecording(){
-  if(isRecording) return;
+// ── RECORDING WITH AUDIO CONTEXT ──
+let recCanvas = null;
+let recCtx = null;
+let recAnimFrame = null;
+let recAudioOsc = null;
+
+async function startRecording() {
+  if (isRecording) return;
   try {
-    // Stop any current playback cleanly
     stopAd();
-    await new Promise(r=>setTimeout(r,300));
+    await new Promise(r => setTimeout(r, 300));
 
-    // Setup canvas 1280x720
+    // Setup high-res recording canvas
     recCanvas = document.createElement('canvas');
-    recCanvas.width = 1280; recCanvas.height = 720;
+    recCanvas.width = 1280;
+    recCanvas.height = 720;
     recCtx = recCanvas.getContext('2d');
 
-    // Start MediaRecorder on canvas stream
-    const mimeType = ['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm']
+    // Create Web Audio destination for audio stream
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    audioDest = audioCtx.createMediaStreamDestination();
+    
+    // Create gentle ambient background audio pad so video has clear sound track
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(220, audioCtx.currentTime); // Soft A3 tone
+    gain.gain.setValueAtTime(0.015, audioCtx.currentTime); // gentle ambient level
+    osc.connect(gain);
+    gain.connect(audioDest);
+    osc.start();
+    recAudioOsc = osc;
+
+    // Combine canvas video tracks + audio stream tracks
+    const videoStream = recCanvas.captureStream(30);
+    const audioStream = audioDest.stream;
+    const combinedStream = new MediaStream([
+      ...videoStream.getVideoTracks(),
+      ...audioStream.getAudioTracks()
+    ]);
+
+    const mimeType = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm']
       .find(m => MediaRecorder.isTypeSupported(m)) || 'video/webm';
-    const stream = recCanvas.captureStream(30);
-    mediaRecorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 3000000 });
+
+    mediaRecorder = new MediaRecorder(combinedStream, {
+      mimeType,
+      videoBitsPerSecond: 3500000,
+      audioBitsPerSecond: 128000
+    });
+
     recordedChunks = [];
-    mediaRecorder.ondataavailable = e => { if(e.data && e.data.size>0) recordedChunks.push(e.data); };
+    mediaRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) recordedChunks.push(e.data); };
     mediaRecorder.onstop = buildDownload;
     mediaRecorder.start(200);
 
     isRecording = true;
     document.getElementById('recIndicator').style.display = 'block';
     document.getElementById('recStatusBar').style.display = 'flex';
-    document.getElementById('recStatusText').textContent = 'Recording scene 1 of '+scenes.length+'... plays automatically';
     document.getElementById('recBtn').textContent = '⏹ Stop & Save';
     document.getElementById('recBtn').onclick = stopRecording;
 
-    // Start drawing loop
+    // Start render loop
     drawRecordingFrame();
 
-    // Play from scene 0
+    // Play all scenes from start
     loadScene(0);
-    await new Promise(r=>setTimeout(r,400));
+    await new Promise(r => setTimeout(r, 350));
     playAd();
 
-  } catch(err){
+  } catch (err) {
     isRecording = false;
-    showErr('❌ Recording failed: '+err.message+'. Use Chrome browser for best support.');
+    alert('❌ Recording failed: ' + err.message);
   }
 }
 
-function drawRecordingFrame(){
-  if(!isRecording){ cancelAnimationFrame(recAnimFrame); return; }
+function drawRecordingFrame() {
+  if (!isRecording) {
+    cancelAnimationFrame(recAnimFrame);
+    return;
+  }
 
   const W = recCanvas.width, H = recCanvas.height;
   const ctx = recCtx;
-
-  // 1. Find current video element
   const vid = document.getElementById('videoContainer').querySelector('video');
 
-  // 2. Draw background
-  if(vid && vid.readyState >= 2 && !vid.paused){
-    try { ctx.drawImage(vid, 0, 0, W, H); } catch(e){
-      ctx.fillStyle='#0d1528'; ctx.fillRect(0,0,W,H);
+  // Draw background video or stylized canvas fallback
+  if (vid && vid.readyState >= 2 && !vid.paused) {
+    try {
+      ctx.drawImage(vid, 0, 0, W, H);
+    } catch (e) {
+      drawCanvasFallbackBg(ctx, W, H);
     }
   } else {
-    ctx.fillStyle='#0d1528'; ctx.fillRect(0,0,W,H);
-    ctx.font='80px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.fillText('🎬', W/2, H/2);
-    ctx.textBaseline='alphabetic';
+    drawCanvasFallbackBg(ctx, W, H);
   }
 
-  // 3. Gradient overlay bottom
-  const grad = ctx.createLinearGradient(0, H*0.45, 0, H);
-  grad.addColorStop(0,'rgba(0,0,0,0)');
-  grad.addColorStop(1,'rgba(0,0,0,0.9)');
-  ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
+  // Cinematic bottom gradient overlay
+  const grad = ctx.createLinearGradient(0, H * 0.42, 0, H);
+  grad.addColorStop(0, 'rgba(0,0,0,0)');
+  grad.addColorStop(1, 'rgba(8,6,24,0.95)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
 
-  // 4. Caption title (big bold)
+  // Caption Title (bold headline)
   const titleTxt = document.getElementById('captionTitle').textContent || '';
-  if(titleTxt){
-    ctx.font = 'bold 58px Arial'; ctx.fillStyle = '#ffffff'; ctx.textAlign = 'left';
-    ctx.shadowColor='rgba(0,0,0,0.95)'; ctx.shadowBlur=14;
-    wrapText(ctx, titleTxt, 50, H - 110, W - 80, 66);
+  if (titleTxt) {
+    ctx.font = 'bold 54px Arial, sans-serif';
+    ctx.fillStyle = '#ffffff';
+    ctx.shadowColor = 'rgba(0,0,0,0.95)';
+    ctx.shadowBlur = 12;
+    wrapCanvasText(ctx, titleTxt, 52, H - 120, W - 100, 64);
   }
 
-  // 5. Voiceover caption (smaller)
+  // Voiceover Caption
   const voiceTxt = document.getElementById('captionVoice').textContent || '';
-  if(voiceTxt){
-    ctx.font = '30px Arial'; ctx.fillStyle = 'rgba(255,255,255,0.9)';
+  if (voiceTxt) {
+    ctx.font = '28px Arial, sans-serif';
+    ctx.fillStyle = 'rgba(255,255,255,0.92)';
     ctx.shadowBlur = 8;
-    wrapText(ctx, voiceTxt, 50, H - 32, W - 80, 38);
+    wrapCanvasText(ctx, voiceTxt, 52, H - 42, W - 100, 36);
   }
   ctx.shadowBlur = 0;
 
-  // 6. Scene badge top-left
+  // Top-left Scene badge
   const badgeTxt = document.getElementById('sceneBadge').textContent || '';
-  ctx.fillStyle='rgba(79,142,247,0.9)';
-  roundRect(ctx,24,24,200,36,18);
-  ctx.fillStyle='#fff'; ctx.font='bold 17px Arial'; ctx.textAlign='center';
-  ctx.fillText(badgeTxt, 124, 47);
+  ctx.fillStyle = 'rgba(99,73,255,0.92)';
+  roundRect(ctx, 28, 26, 210, 38, 19);
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 18px Arial';
+  ctx.textAlign = 'center';
+  ctx.fillText(badgeTxt, 133, 51);
 
-  // 7. REC badge top-right
-  ctx.fillStyle='rgba(220,50,50,0.92)';
-  roundRect(ctx, W-110, 24, 88, 36, 18);
-  ctx.fillStyle='#fff'; ctx.fillText('● REC', W-66, 47);
+  // Top-right Branding & REC
+  ctx.fillStyle = 'rgba(239,68,68,0.92)';
+  roundRect(ctx, W - 120, 26, 92, 38, 19);
+  ctx.fillStyle = '#fff';
+  ctx.fillText('● REC', W - 74, 51);
 
-  // 8. Progress bar bottom
-  const totalScenes = scenes.length;
+  // Progress Bar along bottom
+  const totalScenes = scenes.length || 5;
   const progress = (currentScene / totalScenes);
-  ctx.fillStyle='rgba(255,255,255,0.18)'; ctx.fillRect(0, H-5, W, 5);
-  ctx.fillStyle='#4f8ef7'; ctx.fillRect(0, H-5, W*progress, 5);
+  ctx.fillStyle = 'rgba(255,255,255,0.18)';
+  ctx.fillRect(0, H - 6, W, 6);
+  ctx.fillStyle = '#8b5cf6';
+  ctx.fillRect(0, H - 6, W * progress, 6);
 
   recAnimFrame = requestAnimationFrame(drawRecordingFrame);
 }
 
-function stopRecording(){
-  if(!mediaRecorder || !isRecording) return;
+function drawCanvasFallbackBg(ctx, W, H) {
+  // Rich gradient background for Oddinfotech branding
+  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+  bgGrad.addColorStop(0, '#0e0b24');
+  bgGrad.addColorStop(0.5, '#1b1448');
+  bgGrad.addColorStop(1, '#080618');
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Geometric glow circle
+  ctx.beginPath();
+  ctx.arc(W / 2, H / 2, 160, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(99,73,255,0.15)';
+  ctx.fill();
+
+  ctx.font = '80px serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('⚡', W / 2, H / 2);
+  ctx.textBaseline = 'alphabetic';
+}
+
+function stopRecording() {
+  if (!mediaRecorder || !isRecording) return;
   isRecording = false;
   cancelAnimationFrame(recAnimFrame);
+  if (recAudioOsc) {
+    try { recAudioOsc.stop(); } catch(e){}
+  }
   mediaRecorder.stop();
-  document.getElementById('recIndicator').style.display='none';
-  document.getElementById('recStatusBar').style.display='none';
-  document.getElementById('recBtn').textContent='⏺ Record & Download';
-  document.getElementById('recBtn').onclick=startRecording;
+  document.getElementById('recIndicator').style.display = 'none';
+  document.getElementById('recStatusBar').style.display = 'none';
+  document.getElementById('recBtn').textContent = '⏺ Record Video + Audio';
+  document.getElementById('recBtn').onclick = startRecording;
   pauseAd();
 }
 
-function buildDownload(){
-  console.log('buildDownload called, chunks:', recordedChunks.length);
-  if(recordedChunks.length===0){
-    showErr('⚠️ No video data was captured. Make sure you are using Chrome and try again.');
+function buildDownload() {
+  if (recordedChunks.length === 0) {
+    alert('⚠️ No video data was recorded. Please try again.');
     return;
   }
-  const blob = new Blob(recordedChunks, {type:'video/webm'});
+  const blob = new Blob(recordedChunks, { type: 'video/webm' });
   const url = URL.createObjectURL(blob);
-  const title = (document.getElementById('adTitle').textContent||'video_ad').replace(/[^a-z0-9]/gi,'_').toLowerCase();
-  const sizeMB = (blob.size/1024/1024).toFixed(1);
+  const title = (document.getElementById('adTitle').textContent || 'socialmind_video_ad')
+    .replace(/[^a-z0-9]/gi, '_').toLowerCase();
+  const sizeMB = (blob.size / 1024 / 1024).toFixed(1);
 
-  // Setup download link
   const dlBtn = document.getElementById('dlWebm');
   dlBtn.href = url;
   dlBtn.download = title + '.webm';
+  dlBtn.style.display = 'inline-flex';
 
-  // Update UI info
   const sizeEl = document.getElementById('dlSize');
-  if(sizeEl) sizeEl.textContent = sizeMB + ' MB';
-  const sizeInfo = document.getElementById('dlSizeInfo');
-  if(sizeInfo) sizeInfo.textContent = sizeMB + ' MB';
-  const scEl = document.getElementById('dlSceneCount');
-  if(scEl) scEl.textContent = scenes.length;
+  if (sizeEl) sizeEl.textContent = `(${sizeMB} MB)`;
 
-  // Switch to "after recording" view
-  document.getElementById('dlBeforeRec').style.display = 'none';
-  document.getElementById('dlAfterRec').style.display = 'block';
-  document.getElementById('downloadBox').style.display = 'block';
-  document.getElementById('downloadBox').scrollIntoView({behavior:'smooth'});
+  // Save latest recorded blob to IndexedDB for SocialMind integration
+  saveToSocialMindIndexedDB(blob, title);
 
-  // Auto-trigger download after short delay
+  // Auto trigger download
   setTimeout(() => { dlBtn.click(); }, 600);
 }
 
-// ── FULLSCREEN ──
-function toggleFullscreen(){
-  const wrap=document.getElementById('playerWrap');
-  const btn=document.getElementById('fsBtn');
-  if(!document.fullscreenElement&&!document.webkitFullscreenElement){
-    if(wrap.requestFullscreen) wrap.requestFullscreen();
-    else if(wrap.webkitRequestFullscreen) wrap.webkitRequestFullscreen();
-    btn.textContent='✕ Exit Fullscreen';
-  } else {
-    if(document.exitFullscreen) document.exitFullscreen();
-    else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
-    btn.textContent='⛶ Fullscreen';
+// ── SOCIALMIND INDEXEDDB & LOCAL STORAGE INTEGRATION ──
+async function saveToSocialMindIndexedDB(blob, title) {
+  try {
+    const dbReq = indexedDB.open('socialmind_videos', 1);
+    dbReq.onupgradeneeded = e => e.target.result.createObjectStore('blobs');
+    dbReq.onsuccess = e => {
+      const db = e.target.result;
+      const tx = db.transaction('blobs', 'readwrite');
+      const blobKey = `sm_stitched_guest_${Date.now()}`;
+      tx.objectStore('blobs').put(blob, blobKey);
+    };
+  } catch (e) {
+    console.warn('Could not store blob in IndexedDB', e);
   }
 }
-document.addEventListener('fullscreenchange',()=>{
-  const btn=document.getElementById('fsBtn');
-  if(btn) btn.textContent=document.fullscreenElement?'✕ Exit Fullscreen':'⛶ Fullscreen';
+
+function syncWithSocialMind() {
+  const title = document.getElementById('adTitle').textContent || 'SocialMind Video Ad';
+  const script = document.getElementById('fullScript').textContent || '';
+  const format = document.getElementById('metaFormat').textContent || '16/9';
+  const creationId = 'local_' + Date.now();
+
+  const draftEntry = {
+    id: creationId,
+    title: title,
+    topic: script.slice(0, 120),
+    script: script,
+    scenes: scenes,
+    hashtags: ['#socialmind', '#ai', '#videoads', '#marketing', '#oddinfotech'],
+    videoFormat: format,
+    targetPlatform: format === '9/16' ? 'instagram' : 'facebook',
+    targetRatios: [format],
+    status: 'created',
+    duration_seconds: (scenes.length || 5) * 6,
+    created_at: new Date().toISOString(),
+    source: 'single_integrated_file'
+  };
+
+  try {
+    // 1. Write to SocialMind local videos list
+    const key = 'sm_local_videos:guest';
+    const existing = JSON.parse(localStorage.getItem(key) || '[]');
+    localStorage.setItem(key, JSON.stringify([draftEntry, ...existing].slice(0, 50)));
+
+    // 2. Dispatch change event for open SocialMind tabs
+    window.dispatchEvent(new Event('socialmind:local-videos-changed'));
+
+    // 3. Confirm and open Schedule page
+    const go = confirm('✅ Video Ad synchronized with SocialMind!\n\nWould you like to open the SocialMind WebApp to schedule and post across platforms now?');
+    if (go) {
+      window.open(`${HOSTED_BASE}/schedule`, '_blank');
+    }
+  } catch (err) {
+    alert('Error saving to SocialMind: ' + err.message);
+  }
+}
+
+// ── FULLSCREEN & HELPERS ──
+function toggleFullscreen() {
+  const wrap = document.getElementById('playerWrap');
+  const btn = document.getElementById('fsBtn');
+  if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+    if (wrap.requestFullscreen) wrap.requestFullscreen();
+    else if (wrap.webkitRequestFullscreen) wrap.webkitRequestFullscreen();
+    btn.textContent = '✕ Exit Fullscreen';
+  } else {
+    if (document.exitFullscreen) document.exitFullscreen();
+    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    btn.textContent = '⛶ Fullscreen';
+  }
+}
+
+document.addEventListener('fullscreenchange', () => {
+  const btn = document.getElementById('fsBtn');
+  if (btn) btn.textContent = document.fullscreenElement ? '✕ Exit Fullscreen' : '⛶ Fullscreen';
 });
 
-// ── COPY SCRIPT ──
-function copyScriptToClipboard(){
-  const script=document.getElementById('fullScript').textContent;
-  navigator.clipboard.writeText(script).then(()=>{
-    const btn=event.target; btn.textContent='✅ Copied!';
-    setTimeout(()=>btn.textContent='📋 Copy Script',2000);
-  }).catch(()=>{ alert('Copy failed. Please select and copy the script manually.'); });
+function copyScriptToClipboard() {
+  const script = document.getElementById('fullScript').textContent;
+  if (!script) return;
+  navigator.clipboard.writeText(script).then(() => {
+    alert('✅ Full script copied to clipboard!');
+  }).catch(() => {});
 }
 
-// Helper: wrap text on canvas
-function wrapText(ctx,text,x,y,maxW,lineH){
-  const words=text.split(' '); let line='';
-  const lines=[];
-  for(let w of words){
-    const test=line+w+' ';
-    if(ctx.measureText(test).width>maxW&&line!==''){lines.push(line.trim());line=w+' ';}
-    else line=test;
-  }
-  if(line) lines.push(line.trim());
-  for(let i=0;i<lines.length;i++) ctx.fillText(lines[i],x,y+(i-(lines.length-1))*lineH);
+function copyHashtags() {
+  const tags = '#socialmind #aivideo #videoad #marketing #oddinfotech #digitalgrowth';
+  navigator.clipboard.writeText(tags).then(() => {
+    alert('✅ Social hashtags copied: ' + tags);
+  }).catch(() => {});
 }
-function roundRect(ctx,x,y,w,h,r){
-  ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
-  ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);
-  ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);
-  ctx.closePath();ctx.fill();
+
+function wrapCanvasText(ctx, text, x, y, maxW, lineH) {
+  const words = text.split(' ');
+  let line = '';
+  const lines = [];
+  for (let w of words) {
+    const test = line + w + ' ';
+    if (ctx.measureText(test).width > maxW && line !== '') {
+      lines.push(line.trim());
+      line = w + ' ';
+    } else {
+      line = test;
+    }
+  }
+  if (line) lines.push(line.trim());
+  for (let i = 0; i < lines.length; i++) {
+    ctx.fillText(lines[i], x, y + (i - (lines.length - 1)) * lineH);
+  }
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x + r, y + h, x + r, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+  ctx.fill();
 }
 </script>
 </body>

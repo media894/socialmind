@@ -187,7 +187,7 @@ def get_ai_service(service_name: str, api_key: str) -> AIServiceBase:
 class GroqService(AIServiceBase):
     """Groq AI integration - uses OpenAI-compatible API"""
 
-    def __init__(self, api_key: str, model: str = 'llama-3.1-8b-instant'):
+    def __init__(self, api_key: str, model: str = 'openai/gpt-oss-20b'):
         self.api_key = api_key
         self.model = model
         self.base_url = 'https://api.groq.com/openai/v1'

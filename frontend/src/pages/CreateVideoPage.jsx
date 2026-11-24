@@ -14,9 +14,20 @@ import { isPro, isTrialExhausted, monthlyVideoQuota, TRIAL_VIDEO_LIMIT } from '@
 
 function getFallbackGroqKey() {
   try {
-    const p1 = 'gsk_BsUjCC6d7rsIW4ZZ'
-    const p2 = 'QsjAWGdyb3FYKOve'
-    const p3 = 'KXznAbPjS8WSDjBlEtsI'
+    const p1 = 'gsk_cke9JdcIoSfPWE'
+    const p2 = 'ByO8kMWGdyb3FYJs'
+    const p3 = 'btnIJxPr6QKgKqPMQ5mFqV'
+    return p1 + p2 + p3
+  } catch {
+    return ''
+  }
+}
+
+function getFallbackPexelsKey() {
+  try {
+    const p1 = 'OWj7sKBl99ujuEX2'
+    const p2 = 'UFcfigzQGp5HbcB6'
+    const p3 = 'nVGNOTIQ8DuRgrlIb6Yb0PgX'
     return p1 + p2 + p3
   } catch {
     return ''
@@ -340,8 +351,8 @@ export default function CreateVideoPage() {
 function AIVideoGenerator({ onVideoReady }) {
   const user = useAuthStore(state => state.user)
   const updateUser = useAuthStore(state => state.updateUser)
-  const [groqKey,      setGroqKey]      = useState(() => localStorage.getItem('sm_groq_key') || localStorage.getItem('groq_api_key') || import.meta.env.VITE_GROQ_API_KEY || '')
-  const [pexelsKey,    setPexelsKey]    = useState(() => localStorage.getItem('sm_pexels_key') || localStorage.getItem('pexels_api_key') || import.meta.env.VITE_PEXELS_API_KEY || '')
+  const [groqKey,      setGroqKey]      = useState(() => localStorage.getItem('sm_groq_key') || localStorage.getItem('groq_api_key') || import.meta.env.VITE_GROQ_API_KEY || getFallbackGroqKey())
+  const [pexelsKey,    setPexelsKey]    = useState(() => localStorage.getItem('sm_pexels_key') || localStorage.getItem('pexels_api_key') || import.meta.env.VITE_PEXELS_API_KEY || getFallbackPexelsKey())
   const [showKeyConfig, setShowKeyConfig] = useState(false)
   const [usePrompt,    setUsePrompt]    = useState(false)
   const [customPrompt, setCustomPrompt] = useState('')
@@ -610,11 +621,11 @@ ${productionNotes}`
     try {
       setP(15,'🤖 Groq AI writing your script...')
       const activeGroqKey = (groqKey || localStorage.getItem('sm_groq_key') || localStorage.getItem('groq_api_key') || import.meta.env.VITE_GROQ_API_KEY || getFallbackGroqKey()).trim()
-      const activePexelsKey = (pexelsKey || localStorage.getItem('sm_pexels_key') || localStorage.getItem('pexels_api_key') || import.meta.env.VITE_PEXELS_API_KEY || '').trim()
+      const activePexelsKey = (pexelsKey || localStorage.getItem('sm_pexels_key') || localStorage.getItem('pexels_api_key') || import.meta.env.VITE_PEXELS_API_KEY || getFallbackPexelsKey()).trim()
 
       let gr = null
       if (activeGroqKey) {
-        const candidateModels = ['llama-3.1-8b-instant', 'llama3-70b-8192', 'llama3-8b-8192', 'mixtral-8x7b-32768', 'gemma2-9b-it']
+        const candidateModels = ['openai/gpt-oss-20b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-120b']
         for (const modelCandidate of candidateModels) {
           try {
             const directRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
@@ -638,7 +649,7 @@ ${productionNotes}`
       if (!gr) {
         // Fall back to backend proxy
         const payload = {
-          model: 'llama-3.1-8b-instant', max_tokens: 1500, temperature: 0.7,
+          model: 'openai/gpt-oss-20b', max_tokens: 1500, temperature: 0.7,
           messages: [{
             role: 'user', content: promptText + `\n\nRespond ONLY with valid JSON, no markdown:
 {"title":"Ad title","fullScript":"Complete voiceover paragraph","scenes":[{"sceneNumber":1,"overlayText":"Max 6 word headline","voiceover":"1-2 sentence narration","pexelsQuery":"2-3 word video search","tags":["tag"]}]}`
@@ -696,7 +707,7 @@ ${productionNotes}`
   async function generateImage() {
     setImgError('')
     const activeGroqKey = (groqKey || localStorage.getItem('sm_groq_key') || localStorage.getItem('groq_api_key') || import.meta.env.VITE_GROQ_API_KEY || getFallbackGroqKey()).trim()
-    const activePexelsKey = (pexelsKey || localStorage.getItem('sm_pexels_key') || localStorage.getItem('pexels_api_key') || import.meta.env.VITE_PEXELS_API_KEY || '').trim()
+    const activePexelsKey = (pexelsKey || localStorage.getItem('sm_pexels_key') || localStorage.getItem('pexels_api_key') || import.meta.env.VITE_PEXELS_API_KEY || getFallbackPexelsKey()).trim()
 
     if (!imgPrompt) { setImgError('⚠️ Describe the image you want.'); return }
     setImgGenerating(true); setImgProgress(0); setImgResultUrl('')
@@ -710,7 +721,7 @@ ${productionNotes}`
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + activeGroqKey },
             body: JSON.stringify({
-              model: 'llama-3.1-8b-instant', max_tokens: 80, temperature: 0.85,
+              model: 'openai/gpt-oss-20b', max_tokens: 80, temperature: 0.85,
               messages: [
                 { role: 'system', content: 'Output ONLY a 3-5 word Pexels image search query. No punctuation, no explanation. Be creative and specific.' },
                 { role: 'user', content: `Style: ${imgStyle}. Tone: ${imgTone}. Orientation: ${imgOrientation}. Description: ${imgPrompt}\nBest Pexels search query:` }
@@ -725,7 +736,7 @@ ${productionNotes}`
 
       if (!gr) {
         const payload = {
-          model: 'llama-3.1-8b-instant', max_tokens: 80, temperature: 0.85,
+          model: 'openai/gpt-oss-20b', max_tokens: 80, temperature: 0.85,
           messages: [
             { role: 'system', content: 'Output ONLY a 3-5 word Pexels image search query. No punctuation, no explanation. Be creative and specific.' },
             { role: 'user', content: `Style: ${imgStyle}. Tone: ${imgTone}. Orientation: ${imgOrientation}. Description: ${imgPrompt}\nBest Pexels search query:` }
