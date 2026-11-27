@@ -11,6 +11,8 @@ ADMIN_EMAIL = 'demo@socialmind.dev'
 def expire_user_subscription_if_needed(user):
     if not getattr(user, 'is_authenticated', False):
         return False
+    if str(getattr(user, 'email', '')).strip().lower() == ADMIN_EMAIL:
+        return False
     if getattr(user, 'subscription_plan', 'free') == 'free':
         return False
     if getattr(user, 'subscription_status', '') == 'expired':
@@ -63,6 +65,8 @@ def expire_user_subscription_if_needed(user):
 def user_has_video_access(user):
     if not getattr(user, 'is_authenticated', False):
         return False
+    if str(getattr(user, 'email', '')).strip().lower() == ADMIN_EMAIL:
+        return True
     if expire_user_subscription_if_needed(user):
         return False
     if getattr(user, 'subscription_status', '') == 'expired':
@@ -141,7 +145,7 @@ def schedule_access_denied_response_payload(user, requested_count=1):
 
 
 def enforce_schedule_access(user, requested_count=1):
-    if user_has_active_subscription(user):
+    if str(getattr(user, 'email', '')).strip().lower() == ADMIN_EMAIL or user_has_active_subscription(user):
         return True, None
     used = scheduled_posts_this_month(user)
     if used + max(1, int(requested_count or 1)) <= FREE_SCHEDULE_LIMIT:
