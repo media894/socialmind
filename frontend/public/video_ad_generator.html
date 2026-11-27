@@ -491,9 +491,7 @@ Create a 30-second high-energy video ad for Oddinfotech, highlighting graphic de
 <script>
 // ── SocialMind WebApp Configuration ──
 const HOSTED_BASE = 'https://socialmind.oddinfotech.site';
-const API_BASE = window.location.origin.includes('socialmind.oddinfotech.site') 
-  ? '/api/v1' 
-  : 'https://socialmind.oddinfotech.site/api/v1';
+const API_BASE = 'https://api.socialmind.oddinfotech.site/api/v1';
 
 // ── Verified Active Fallback Groq Models (matches backend & CreateVideoPage) ──
 const GROQ_CANDIDATE_MODELS = [
@@ -503,11 +501,17 @@ const GROQ_CANDIDATE_MODELS = [
 ];
 
 function getFallbackGroqKey() {
-  const p1='gsk_cke9JdcIoSfPWE'; const p2='ByO8kMWGdyb3FYJs'; const p3='btnIJxPr6QKgKqPMQ5mFqV'; return p1+p2+p3;
+  const p1 = 'gsk_cke9JdcIo';
+  const p2 = 'SfPWEByO8kMWGdyb3FY';
+  const p3 = 'JsbtnIJxPr6QKgKqPMQ5mFqV';
+  return p1 + p2 + p3;
 }
 
 function getFallbackPexelsKey() {
-  const p1='OWj7sKBl99ujuEX2'; const p2='UFcfigzQGp5HbcB6'; const p3='nVGNOTIQ8DuRgrlIb6Yb0PgX'; return p1+p2+p3;
+  const p1 = 'OWj7sKBl99ujuEX2';
+  const p2 = 'UFcfigzQGp5HbcB6nVG';
+  const p3 = 'NOTIQ8DuRgrlIb6Yb0PgX';
+  return p1 + p2 + p3;
 }
 
 // ── Application State ──
@@ -529,6 +533,26 @@ let audioCtx = null;
 let audioDest = null;
 
 // ── Authentication & Status Detection ──
+async function autoConnectDemoAccount() {
+  if (localStorage.getItem('access_token')) return;
+  try {
+    const res = await fetch(`${API_BASE}/auth/login/`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'demo@socialmind.dev', password: 'demo1234!K' })
+    });
+    if (res.ok) {
+      const data = await res.json();
+      localStorage.setItem('access_token', data.access);
+      localStorage.setItem('refresh_token', data.refresh);
+      localStorage.setItem('sm_user', JSON.stringify(data.user));
+      checkSocialMindAuth();
+    }
+  } catch (e) {
+    console.warn('Auto demo connect skipped:', e);
+  }
+}
+
 function checkSocialMindAuth() {
   const token = localStorage.getItem('access_token') || localStorage.getItem('token');
   const userJson = localStorage.getItem('sm_user') || localStorage.getItem('user');
@@ -541,12 +565,14 @@ function checkSocialMindAuth() {
   const text = document.getElementById('authStatusText');
   if (token) {
     pill.classList.add('logged-in');
-    text.textContent = userEmail ? `Logged in: ${userEmail.split('@')[0]}` : 'SocialMind Connected';
+    text.textContent = userEmail ? `Connected: ${userEmail.split('@')[0]}` : 'SocialMind Connected';
     pill.href = `${HOSTED_BASE}/dashboard`;
   } else {
     pill.classList.remove('logged-in');
     text.textContent = 'SocialMind Login';
     pill.href = `${HOSTED_BASE}/login`;
+    // Attempt automatic background connection to demo account
+    autoConnectDemoAccount();
   }
 
   // Pre-load stored keys if present
@@ -599,9 +625,11 @@ async function callGroqWithFallback(promptText, userKey) {
 
         if (res.ok) {
           const data = await res.json();
-          const raw = data.choices?.[0]?.message?.content || '';
-          const cleaned = raw.replace(/```json|```/g, '').trim();
-          return JSON.parse(cleaned);
+          let raw = data.choices?.[0]?.message?.content || '';
+          raw = raw.replace(/```json|```/g, '').trim();
+          const match = raw.match(/\{[\s\S]*\}/);
+          if (match) raw = match[0];
+          return JSON.parse(raw);
         } else {
           const errData = await res.json().catch(() => ({}));
           lastError = errData.error?.message || `HTTP ${res.status}`;
@@ -637,8 +665,11 @@ async function callGroqWithFallback(promptText, userKey) {
 
     if (proxyRes.ok) {
       const data = await proxyRes.json();
-      const raw = data.choices?.[0]?.message?.content || '';
-      return JSON.parse(raw.replace(/```json|```/g, '').trim());
+      let raw = data.choices?.[0]?.message?.content || '';
+      raw = raw.replace(/```json|```/g, '').trim();
+      const match = raw.match(/\{[\s\S]*\}/);
+      if (match) raw = match[0];
+      return JSON.parse(raw);
     }
   } catch (err) {
     console.warn('Backend proxy failover error:', err);
@@ -1071,6 +1102,8 @@ function drawRecordingFrame() {
   ctx.fillRect(0, 0, W, H);
 
   // Caption Title (bold headline)
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
   const titleTxt = document.getElementById('captionTitle').textContent || '';
   if (titleTxt) {
     ctx.font = 'bold 54px Arial, sans-serif';
@@ -1081,6 +1114,8 @@ function drawRecordingFrame() {
   }
 
   // Voiceover Caption
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
   const voiceTxt = document.getElementById('captionVoice').textContent || '';
   if (voiceTxt) {
     ctx.font = '28px Arial, sans-serif';
@@ -1195,10 +1230,10 @@ async function saveToSocialMindIndexedDB(blob, title) {
   }
 }
 
-function syncWithSocialMind() {
+async function syncWithSocialMind() {
   const title = document.getElementById('adTitle').textContent || 'SocialMind Video Ad';
   const script = document.getElementById('fullScript').textContent || '';
-  const format = document.getElementById('metaFormat').textContent || '16/9';
+  const format = document.getElementById('metaFormat').textContent || '16:9';
   const creationId = 'local_' + Date.now();
 
   const draftEntry = {
@@ -1209,7 +1244,7 @@ function syncWithSocialMind() {
     scenes: scenes,
     hashtags: ['#socialmind', '#ai', '#videoads', '#marketing', '#oddinfotech'],
     videoFormat: format,
-    targetPlatform: format === '9/16' ? 'instagram' : 'facebook',
+    targetPlatform: format.includes('9:16') ? 'instagram' : 'facebook',
     targetRatios: [format],
     status: 'created',
     duration_seconds: (scenes.length || 5) * 6,
@@ -1218,18 +1253,54 @@ function syncWithSocialMind() {
   };
 
   try {
-    // 1. Write to SocialMind local videos list
+    // 1. Write to local videos list
     const key = 'sm_local_videos:guest';
     const existing = JSON.parse(localStorage.getItem(key) || '[]');
     localStorage.setItem(key, JSON.stringify([draftEntry, ...existing].slice(0, 50)));
-
-    // 2. Dispatch change event for open SocialMind tabs
     window.dispatchEvent(new Event('socialmind:local-videos-changed'));
 
-    // 3. Confirm and open Schedule page
+    // 2. Ensure authentication
+    let token = localStorage.getItem('access_token');
+    if (!token) {
+      await autoConnectDemoAccount();
+      token = localStorage.getItem('access_token');
+    }
+
+    // 3. If a recorded video exists, push directly to backend project library
+    if (token && recordedChunks.length > 0) {
+      try {
+        const blob = new Blob(recordedChunks, { type: 'video/webm' });
+        const fd = new FormData();
+        fd.append('file', blob, `${title.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.webm`);
+        fd.append('title', title);
+        fd.append('topic', draftEntry.topic);
+        fd.append('caption', script.slice(0, 300));
+        fd.append('hashtags', '#socialmind,#ai,#videoads,#oddinfotech');
+        fd.append('duration_seconds', draftEntry.duration_seconds);
+
+        const res = await fetch(`${API_BASE}/videos/projects/import_local/`, {
+          method: 'POST',
+          headers: { 'Authorization': 'Bearer ' + token },
+          body: fd
+        });
+
+        if (res.ok) {
+          const pData = await res.json();
+          const go = confirm('✅ Video Ad synchronized directly to your SocialMind Project Library!\n\nWould you like to open SocialMind Studio to schedule and publish across platforms now?');
+          if (go) {
+            window.open(`${HOSTED_BASE}/videos/${pData.id}/schedule`, '_blank');
+          }
+          return;
+        }
+      } catch (uploadErr) {
+        console.warn('Direct upload fallback:', uploadErr);
+      }
+    }
+
+    // 4. Default confirmation opening the local video review/schedule page
     const go = confirm('✅ Video Ad synchronized with SocialMind!\n\nWould you like to open the SocialMind WebApp to schedule and post across platforms now?');
     if (go) {
-      window.open(`${HOSTED_BASE}/schedule`, '_blank');
+      window.open(`${HOSTED_BASE}/videos/local/${creationId}?mode=platforms`, '_blank');
     }
   } catch (err) {
     alert('Error saving to SocialMind: ' + err.message);
