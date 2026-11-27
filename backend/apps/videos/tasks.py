@@ -456,14 +456,14 @@ def _upload_to_storage(local_path: str, s3_key: str) -> str:
     if not P(local_path).exists():
         return ''
 
-    try:
-        import boto3
-        from django.conf import settings
-        if getattr(settings, 'AWS_ACCESS_KEY_ID', ''):
+    from django.conf import settings
+    if getattr(settings, 'AWS_ACCESS_KEY_ID', '') and getattr(settings, 'AWS_STORAGE_BUCKET_NAME', ''):
+        try:
+            import boto3
             s3 = boto3.client('s3',
                 aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
                 aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY,
-                region_name=settings.AWS_S3_REGION_NAME,
+                region_name=getattr(settings, 'AWS_S3_REGION_NAME', 'us-east-1'),
             )
             s3.upload_file(local_path, settings.AWS_STORAGE_BUCKET_NAME, s3_key,
                            ExtraArgs={'ContentType': 'video/mp4'})
@@ -471,10 +471,19 @@ def _upload_to_storage(local_path: str, s3_key: str) -> str:
             url = f"https://{settings.AWS_STORAGE_BUCKET_NAME}.s3.{region}.amazonaws.com/{s3_key}"
             logger.info('S3 upload succeeded: %s', url)
             return url
+        except Exception as e:
+            logger.warning('S3 upload failed, falling back to local storage: %s', e)
+
+    try:
+        from django.core.files import File
+        from django.core.files.storage import default_storage
+        with open(local_path, 'rb') as f:
+            saved_name = default_storage.save(s3_key, File(f))
+        url = default_storage.url(saved_name)
+        return _ensure_public_url(url)
     except Exception as e:
-        raise Exception(f"S3 upload failed during processing: {e}")
-    
-    raise Exception("AWS_ACCESS_KEY_ID is missing. Cannot upload video to S3.")
+        logger.error('Failed to save to local storage: %s', e)
+        raise Exception(f"Storage upload failed: {e}")
 
 
 def _ensure_public_url(url: str) -> str:
