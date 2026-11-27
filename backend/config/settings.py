@@ -139,7 +139,7 @@ if not DEBUG and not os.environ.get('PUBLIC_APP_URL'):
 
 # Use S3 for media storage when AWS credentials are provided (regardless of DEBUG).
 # Fall back to local media storage when AWS is not configured.
-_use_s3 = bool(os.environ.get('AWS_ACCESS_KEY_ID') and os.environ.get('AWS_STORAGE_BUCKET_NAME'))
+_use_s3 = (os.environ.get('USE_S3', 'False').lower() == 'true') and bool(os.environ.get('AWS_ACCESS_KEY_ID', '').strip() and os.environ.get('AWS_STORAGE_BUCKET_NAME', '').strip())
 if _use_s3:
     DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
     AWS_DEFAULT_ACL = None
