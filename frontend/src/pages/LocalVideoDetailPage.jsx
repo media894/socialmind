@@ -1764,6 +1764,7 @@ function SchedulePanel({ video, renderedBlob, onDone, initialPlatforms = [], ren
   const [accounts, setAccounts] = useState([])
   const [loadingAccounts, setLoadingAccounts] = useState(true)
   const [submitting, setSubmitting] = useState(false)
+  const [uploadProgress, setUploadProgress] = useState(0)
   const initialPlatformKey = initialPlatforms.join('|')
   // Derive clean platform IDs and subtype from card selections
   const [platformSubtype, setPlatformSubtype] = useState(() => deriveSubtypeFromCards(initialPlatforms))
@@ -1904,6 +1905,7 @@ function SchedulePanel({ video, renderedBlob, onDone, initialPlatforms = [], ren
     }
 
     setSubmitting(true)
+      setUploadProgress(0)
     try {
       let projectId, backendPosts = []
       const scheduleRows = []
@@ -1957,7 +1959,14 @@ function SchedulePanel({ video, renderedBlob, onDone, initialPlatforms = [], ren
       }
 
       const formData = await buildFormData(blob, scheduleRows)
-      const res = await videosApi.scheduleLocalVideo(formData)
+      const res = await videosApi.scheduleLocalVideo(formData, {
+        onUploadProgress: (progressEvent) => {
+          if (progressEvent.total) {
+            const pct = Math.round((progressEvent.loaded * 100) / progressEvent.total)
+            setUploadProgress(pct)
+          }
+        }
+      })
       await refreshUser().catch(() => null)
       projectId = res.data?.project?.id
       backendPosts = Array.isArray(res.data?.posts) ? res.data.posts : []
@@ -2127,7 +2136,13 @@ function SchedulePanel({ video, renderedBlob, onDone, initialPlatforms = [], ren
         {submitting ? (
           <>
             <Loader2 className="w-4 h-4 animate-spin"/>
-            <span>Uploading & Scheduling to {selectedPlatforms.length} Platform{selectedPlatforms.length!==1?'s':''}…</span>
+            <span>
+              {uploadProgress > 0 && uploadProgress < 100
+                ? `Uploading video (${uploadProgress}%)…`
+                : uploadProgress >= 100
+                ? 'Processing & Scheduling posts…'
+                : `Uploading & Scheduling to ${selectedPlatforms.length} Platform${selectedPlatforms.length!==1?'s':''}…`}
+            </span>
           </>
         ) : (
           <>
