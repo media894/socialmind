@@ -18,12 +18,14 @@ export const BACKEND_URL = getBaseURL()
 const api = axios.create({
   baseURL: BACKEND_URL,
   headers: { 'Content-Type': 'application/json' },
+  timeout: 30000,
 })
 
 // Attach JWT token to every request
 api.interceptors.request.use(config => {
   if (config.data instanceof FormData) {
     delete config.headers['Content-Type']
+    config.timeout = 300000 // 5 minutes for video & file uploads
   }
   const token = localStorage.getItem('access_token')
   if (token) config.headers.Authorization = `Bearer ${token}`
@@ -49,10 +51,11 @@ api.interceptors.response.use(
         localStorage.setItem('access_token', data.access)
         original.headers.Authorization = `Bearer ${data.access}`
         return api(original)
-      } catch {
+      } catch (refreshErr) {
         localStorage.removeItem('access_token')
         localStorage.removeItem('refresh_token')
         window.location.href = '/login'
+        return Promise.reject(refreshErr)
       }
     }
     // Auto retry on Network Error (e.g. backend cold start on Render free tier)
@@ -144,8 +147,8 @@ export const videosApi = {
   list: (params) => api.get('/videos/projects/', { params }),
   get: (id) => api.get(`/videos/projects/${id}/`),
   create: (data) => api.post('/videos/projects/', data),
-  importLocalVideo: (formData) => api.post('/videos/projects/import_local/', formData),
-  scheduleLocalVideo: (formData) => api.post('/videos/projects/schedule_local/', formData),
+  importLocalVideo: (formData) => api.post('/videos/projects/import_local/', formData, { timeout: 300000 }),
+  scheduleLocalVideo: (formData) => api.post('/videos/projects/schedule_local/', formData, { timeout: 300000 }),
   update: (id, data) => api.patch(`/videos/projects/${id}/`, data),
   delete: (id) => api.delete(`/videos/projects/${id}/`),
   generate: (id) => api.post(`/videos/projects/${id}/generate/`),

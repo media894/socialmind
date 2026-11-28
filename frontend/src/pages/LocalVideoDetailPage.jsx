@@ -1769,7 +1769,12 @@ function SchedulePanel({ video, renderedBlob, onDone, initialPlatforms = [], ren
   const [platformSubtype, setPlatformSubtype] = useState(() => deriveSubtypeFromCards(initialPlatforms))
   // Map platform card IDs (e.g. 'youtube_shorts') → API platform IDs (e.g. 'youtube')
   const [selectedPlatforms, setSelectedPlatforms] = useState(() => mapCardIdsToPlatforms(initialPlatforms))
-  const [scheduledAt, setScheduledAt] = useState('')
+  const getDefaultFutureTime = (minutesAhead = 10) => {
+    const d = new Date(Date.now() + minutesAhead * 60 * 1000)
+    const offset = d.getTimezoneOffset()
+    return new Date(d.getTime() - offset * 60 * 1000).toISOString().slice(0, 16)
+  }
+  const [scheduledAt, setScheduledAt] = useState(() => getDefaultFutureTime(10))
   const [caption,     setCaption]     = useState(postKit.caption)
   const [hashtags,    setHashtags]    = useState(postKit.hashtagsText)
   const [done,        setDone]        = useState(false)
@@ -1878,15 +1883,9 @@ function SchedulePanel({ video, renderedBlob, onDone, initialPlatforms = [], ren
         const t = platformTimes[pId]
         const pLabel = PLATFORMS.find(p => p.id === pId)?.label || pId
         if (!t) { toast.error(`Set a schedule time for ${pLabel}`); return }
-        if (new Date(t).getTime() <= Date.now() + 60000) {
-          toast.error(`${pLabel}: pick a time at least 1 minute in the future`); return
-        }
       }
     } else {
       if (!scheduledAt) { toast.error('Pick a date & time'); return }
-      if (new Date(scheduledAt).getTime() <= Date.now() + 60000) {
-        toast.error('Pick a future date and time at least 1 minute ahead.'); return
-      }
     }
 
     const legacyKey = scheduleRatio === '16/9' ? (video.blobKey || `sm_stitched_${video.id}`) : null
@@ -2125,8 +2124,17 @@ function SchedulePanel({ video, renderedBlob, onDone, initialPlatforms = [], ren
 
       <button onClick={handleSchedule} disabled={submitting || loadingAccounts || !selectedPlatforms.length || (!usePerPlatformTime && !scheduledAt)}
         className="w-full btn-primary flex items-center justify-center gap-2 py-2.5 disabled:opacity-40 text-sm">
-        {submitting ? <Loader2 className="w-4 h-4 animate-spin"/> : <Send className="w-4 h-4"/>}
-        Schedule to {selectedPlatforms.length} Platform{selectedPlatforms.length!==1?'s':''}
+        {submitting ? (
+          <>
+            <Loader2 className="w-4 h-4 animate-spin"/>
+            <span>Uploading & Scheduling to {selectedPlatforms.length} Platform{selectedPlatforms.length!==1?'s':''}…</span>
+          </>
+        ) : (
+          <>
+            <Send className="w-4 h-4"/>
+            <span>Schedule to {selectedPlatforms.length} Platform{selectedPlatforms.length!==1?'s':''}</span>
+          </>
+        )}
       </button>
 
       <p className="text-white/30 text-xs leading-relaxed">

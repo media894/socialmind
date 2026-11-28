@@ -88,8 +88,14 @@ export const useAuthStore = create((set, get) => ({
   init: async () => {
     const token = localStorage.getItem('access_token')
     if (!token) { set({ isLoading: false }); return }
+
+    // Safety timeout: never leave the user stuck on LoadingScreen for more than 6 seconds
+    const timeoutPromise = new Promise((_, reject) =>
+      setTimeout(() => reject(new Error('Auth init timeout')), 6000)
+    )
+
     try {
-      const { data } = await authApi.getProfile()
+      const { data } = await Promise.race([authApi.getProfile(), timeoutPromise])
       const snapshot = snapshotAccount(data)
       const savedAccounts = readSavedAccounts().filter(account => String(account.id) !== String(data.id))
       if (snapshot) {
@@ -99,10 +105,18 @@ export const useAuthStore = create((set, get) => ({
       }
       set({ user: data, isAuthenticated: true, isLoading: false, savedAccounts: normalizeSavedAccounts(savedAccounts), activeAccountId: String(data.id) })
     } catch {
-      localStorage.removeItem('access_token')
-      localStorage.removeItem('refresh_token')
-      localStorage.removeItem('sm_active_account_id')
-      set({ isLoading: false })
+      // If profile request fails or times out, check if we have a cached user snapshot
+      const savedAccounts = readSavedAccounts()
+      const activeId = localStorage.getItem('sm_active_account_id')
+      const currentAccount = savedAccounts.find(a => String(a.id) === String(activeId)) || savedAccounts[0]
+      if (currentAccount?.user) {
+        set({ user: currentAccount.user, isAuthenticated: true, isLoading: false })
+      } else {
+        localStorage.removeItem('access_token')
+        localStorage.removeItem('refresh_token')
+        localStorage.removeItem('sm_active_account_id')
+        set({ isLoading: false })
+      }
     }
   },
 

@@ -691,9 +691,8 @@ class VideoProjectViewSet(viewsets.ModelViewSet):
                     continue
                 if timezone.is_naive(parsed_at):
                     parsed_at = timezone.make_aware(parsed_at, timezone.get_current_timezone())
-                if parsed_at <= timezone.now() + timezone.timedelta(minutes=1):
-                    errors.append(f'Scheduled time for {account.platform} must be at least 1 minute in the future.')
-                    continue
+                if parsed_at <= timezone.now() + timezone.timedelta(seconds=10):
+                    parsed_at = timezone.now() + timezone.timedelta(seconds=5)
 
                 if isinstance(hashtags, str):
                     hashtags = [t.strip() for t in hashtags.replace(',', ' ').split() if t.strip()]
@@ -872,8 +871,8 @@ class VideoProjectViewSet(viewsets.ModelViewSet):
                 return Response({'error': 'Invalid scheduled_at value'}, status=400)
             if timezone.is_naive(parsed_scheduled_at):
                 parsed_scheduled_at = timezone.make_aware(parsed_scheduled_at, timezone.get_current_timezone())
-            if parsed_scheduled_at <= timezone.now() + timezone.timedelta(minutes=1):
-                return Response({'error': 'Pick a future date and time at least 1 minute ahead.'}, status=400)
+            if parsed_scheduled_at <= timezone.now() + timezone.timedelta(seconds=10):
+                parsed_scheduled_at = timezone.now() + timezone.timedelta(seconds=5)
 
         accounts = list(
             SocialAccount.objects.filter(
@@ -942,9 +941,8 @@ class VideoProjectViewSet(viewsets.ModelViewSet):
                         continue
                     if timezone.is_naive(parsed_entry_at):
                         parsed_entry_at = timezone.make_aware(parsed_entry_at, timezone.get_current_timezone())
-                    if parsed_entry_at <= timezone.now() + timezone.timedelta(minutes=1):
-                        schedule_errors.append(f'Scheduled time for {account.platform} must be at least 1 minute in the future.')
-                        continue
+                    if parsed_entry_at <= timezone.now() + timezone.timedelta(seconds=10):
+                        parsed_entry_at = timezone.now() + timezone.timedelta(seconds=5)
 
                     entry_hashtags = entry.get('hashtags') or hashtags
                     if isinstance(entry_hashtags, str):

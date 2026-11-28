@@ -85,7 +85,7 @@ export default function App() {
             <Route path="videos/:id/schedule" element={<AccessRoute gate="scheduleEnabled"><MultiPlatformSchedulePage /></AccessRoute>} />
             <Route path="videos/local/:localId" element={<AccessRoute gate="videosEnabled"><LocalVideoDetailPage /></AccessRoute>} />
             <Route path="schedule" element={<ProtectedRoute><SchedulePage /></ProtectedRoute>} />
-            <Route path="posted" element={<AccessRoute gate="postedEnabled"><PostedPage /></AccessRoute>} />
+            <Route path="posted" element={<ProtectedRoute><PostedPage /></ProtectedRoute>} />
             <Route path="downloads" element={<AccessRoute gate="downloadsEnabled"><DownloadsPageWithPlayer /></AccessRoute>} />
             <Route path="analytics" element={<AccessRoute gate="analyticsEnabled"><AnalyticsPage /></AccessRoute>} />
             <Route path="settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />

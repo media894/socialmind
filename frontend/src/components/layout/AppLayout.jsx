@@ -217,7 +217,7 @@ export default function AppLayout() {
       if (duePublishRef.current) return
       duePublishRef.current = true
       try {
-        const { data } = await schedulingApi.triggerDue({ direct: true })
+        const { data } = await schedulingApi.triggerDue({ direct: false })
         if (data?.triggered) {
           qc.invalidateQueries({ queryKey: ['posts', accountId] })
           qc.invalidateQueries({ queryKey: ['layout', accountId] })

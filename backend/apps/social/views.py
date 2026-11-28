@@ -71,6 +71,8 @@ class ScheduledPostSerializer(serializers.ModelSerializer):
         return ''
 
     def get_analytics_debug(self, obj):
+        if getattr(obj, 'platform', None) != 'linkedin':
+            return {}
         latest = getattr(obj, 'analytics', None)
         if latest is None:
             return {}
@@ -181,8 +183,11 @@ class ScheduledPostViewSet(viewsets.ModelViewSet):
 
         # Validate scheduled_at BEFORE writing anything to the DB
         scheduled_at = serializer.validated_data.get('scheduled_at')
-        if not scheduled_at or scheduled_at <= timezone.now() + timezone.timedelta(minutes=1):
-            return Response({'error': 'Pick a future date and time at least 1 minute ahead.'}, status=400)
+        if not scheduled_at:
+            return Response({'error': 'scheduled_at is required'}, status=400)
+        if scheduled_at <= timezone.now() + timezone.timedelta(seconds=10):
+            scheduled_at = timezone.now() + timezone.timedelta(seconds=5)
+            serializer.validated_data['scheduled_at'] = scheduled_at
 
         try:
             token = social_account.get_access_token()
@@ -253,7 +258,7 @@ class ScheduledPostViewSet(viewsets.ModelViewSet):
         Celery beat handles this in production. This endpoint gives the local
         app a reliable fallback when only the web server/frontend are running.
         """
-        direct = request.data.get('direct', True)
+        direct = request.data.get('direct', False)
         if isinstance(direct, str):
             direct = direct.lower() not in {'0', 'false', 'no'}
 

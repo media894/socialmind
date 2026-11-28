@@ -20,13 +20,33 @@ function isRemovedPost(post) {
   return textMatch
 }
 
+function safeFormatDate(dateVal, fmt) {
+  if (!dateVal) return ''
+  try {
+    const d = new Date(dateVal)
+    return isNaN(d.getTime()) ? '' : format(d, fmt)
+  } catch {
+    return ''
+  }
+}
+
+function safeDistance(dateVal) {
+  if (!dateVal) return ''
+  try {
+    const d = new Date(dateVal)
+    return isNaN(d.getTime()) ? '' : formatDistanceToNow(d, { addSuffix: true })
+  } catch {
+    return ''
+  }
+}
+
 export default function PostedPage() {
   const { user } = useAuthStore()
   const accountId = user?.id || 'guest'
   const { isLoading, data: publishedPosts } = useQuery({
     queryKey: ['posts', accountId, 'posted', 'published-live'],
     queryFn: () => schedulingApi.list({ status: 'published', page_size: 500 }).then(r => Array.isArray(r.data) ? r.data : (r.data?.results || [])),
-    refetchInterval: 5000,
+    refetchInterval: 15000,
     refetchIntervalInBackground: true,
     refetchOnWindowFocus: true,
     staleTime: 0,
@@ -82,14 +102,14 @@ export default function PostedPage() {
                   <div className="flex flex-wrap gap-3 text-xs text-white/40">
                     <span className="flex items-center gap-1">
                       <Clock className="w-3 h-3" />
-                      Posted {post.published_at ? format(new Date(post.published_at), 'MMM d, yyyy · h:mm a') : 'just now'}
+                      Posted {safeFormatDate(post.published_at, 'MMM d, yyyy · h:mm a') || 'just now'}
                     </span>
                     <span className="flex items-center gap-1">
                       <Calendar className="w-3 h-3" />
-                      Scheduled {format(new Date(post.scheduled_at), 'MMM d, yyyy · h:mm a')}
+                      Scheduled {safeFormatDate(post.scheduled_at, 'MMM d, yyyy · h:mm a') || '—'}
                     </span>
                     <span>
-                      {post.published_at ? formatDistanceToNow(new Date(post.published_at), { addSuffix: true }) : ''}
+                      {safeDistance(post.published_at)}
                     </span>
                   </div>
 
